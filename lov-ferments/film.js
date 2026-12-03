@@ -19,11 +19,12 @@ ev(7.0, 'plunge'); ev(10.0, 'bud'); ev(10.5, 'bud', { k: 1 });
 ev(12.0, 'pssht'); ev(13.7, 'gulp'); ev(14.15, 'gulp'); ev(14.6, 'gulp', { k: 1 }); ev(15.0, 'swish');
 ev(16.0, 'slide'); ev(18.0, 'clink');
 ev(21.0, 'wave'); ev(21.25, 'splash'); ev(23.0, 'wave', { k: 1 }); ev(23.25, 'splash', { k: 1 });
+[21.5, 21.625, 21.75, 21.875].forEach((t, i) => ev(t, 'stamp', { i })); ev(22.0, 'wipe');
 ev(0, 'amb', { kind: 'press', t1: 3 }); ev(3, 'amb', { kind: 'workshop', t1: 7 }); ev(7, 'amb', { kind: 'fizz', t1: 12 });
 ev(12, 'amb', { kind: 'sea', t1: 15.5 }); ev(15.5, 'amb', { kind: 'terrace', t1: 19.5 }); ev(19.5, 'amb', { kind: 'beach', t1: 25 });
 
 // ───────── Print parameters ─────────
-const KICKS = [[0.5, 10], [3, 9], [5, 5], [5.5, 4], [6, 4], [6.5, 5], [7, 6], [9, 12], [13.5, 6], [15, 7], [15.5, 8], [18, 14], [19.5, 8], [21.25, 9], [23.25, 7], [24, 6]];
+const KICKS = [[0.5, 10], [3, 9], [5, 5], [5.5, 4], [6, 4], [6.5, 5], [7, 6], [9, 12], [13.5, 6], [15, 7], [15.5, 8], [18, 14], [19.5, 8], [21.25, 9], [21.5, 7], [21.75, 5], [22, 5], [23.25, 7], [24, 6]];
 function regist(t) {
   const st = shotAt(t)[1] + 1;
   const base = [[0, 0], [3, -2], [-3, 2.5]];
@@ -537,6 +538,30 @@ function sSunset(t) {
   // bubbles rise from the foam toward the sun: the echo of the first shot
   if (t > 23.4) bubbles(t, 23.4, 77, 22, 200, 880, 700, 1700, 250, 420, 6, 22);
   id();
+  logo(t);
+}
+// The LŌV ferments logo, printed into the sky: paper-white letters (knockouts) over a Pink double-hit that settles into register.
+export const LOGO = { t0: 21.5, full: 22.35, box: [290, 50, 810, 420] };
+function logoShapes(t, dx, dy, c) {
+  const pop = (a, d = .22) => back(seg(t, a, a + d), 2.4);
+  // O: the bubble that became the sun becomes the letter
+  const o = pop(21.5, .3); if (o > 0) circle(545 + dx, 218 + dy, 92 * o, c);
+  // L
+  const l = pop(21.625); if (l > 0) { g.save(); g.translate(330 + dx, 307 + dy); g.scale(l, l); rect(-30, -180, 62, 180, c); rect(-30, -52, 132, 52, c); g.restore(); }
+  // V
+  const v = pop(21.75); if (v > 0) { g.save(); g.translate(725 + dx, 218 + dy); g.scale(v, v); poly([[-80, -90], [-16, -90], [0, -30], [16, -90], [80, -90], [28, 90], [-28, 90]], c); g.restore(); }
+  // macron
+  const m = eo(seg(t, 21.875, 22.05)); if (m > 0) rect(450 + dx, 64 + dy, 190 * m, 28, c);
+  // ferments: rolled on from left to right
+  const w = eio(seg(t, 22.0, 22.35));
+  if (w > 0) { g.save(); g.beginPath(); g.rect(0, 300, 300 + 520 * w, 140); g.clip(); g.font = '400 112px "IM Fell English"'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillStyle = Array.isArray(c) ? `rgb(${c.map(v => Math.round(v * 255)).join(',')})` : c; g.fillText('ferments', 545 + dx, 400 + dy); g.restore(); }
+}
+function logo(t) {
+  if (t < LOGO.t0) return;
+  const k = ss(seg(t, 21.5, 23.2));
+  const ox = lerp(26, 9, k), oy = lerp(-18, 6, k);
+  over(() => logoShapes(t, ox, oy, [0, .9, 0]));   // the Pink plate hit, out of register
+  logoShapes(t, 0, 0, [0, 0, 0]);                   // paper knockout on top
 }
 
 const SCENE = { can: sCan, workshop: sWorkshop, macro: sMacro, runner: sRunner, runnerCU: sRunnerCU, table: sTable, sunset: sSunset };

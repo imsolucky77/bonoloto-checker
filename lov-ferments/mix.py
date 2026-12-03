@@ -60,14 +60,19 @@ def splash(k=0):
         s = int(rng.random() * .5 * SR); dr = np.sin(2 * np.pi * (900 + rng.random() * 1800) * t_(.02)) * env_exp(.02, .004); x[s:s + len(dr)] += dr * .3
     return x * (.8 if k else 1)
 
-FOLEY = {'roller': (roller, .9), 'clang': (clang, .8), 'glow': (glow, .5), 'jar': (tick, .35), 'plunge': (plunge, .7), 'bud': (bud, .55),
+def stamp(i=0):   # a short ka-chunk per letter
+    d = .22; x = np.zeros(int(d * SR)); th = thump(.8, 70 + 8 * i); x[:len(th)] += th[:len(x)]
+    cl = metal([(1500 + 120 * i, .5, .025), (2700, .3, .015)], .12); x[:len(cl)] += cl; return x * .8
+def wipe():
+    d = .45; tt = t_(d); return bp(noise(d), 1800, 7000) * np.sin(np.pi * tt / d) ** 2 * .45
+FOLEY = {'stamp': (stamp, .6), 'wipe': (wipe, .5), 'roller': (roller, .9), 'clang': (clang, .8), 'glow': (glow, .5), 'jar': (tick, .35), 'plunge': (plunge, .7), 'bud': (bud, .55),
          'pssht': (pssht, 1.0), 'gulp': (gulp, .65), 'swish': (lambda: whoosh(.35), .35), 'slide': (slide, .6), 'clink': (clink, 1.0),
          'wave': (wave, .9), 'splash': (splash, .75)}
 for e in E['ev']:
     ty = e['type']
     if ty == 'amb': continue
     f, gain = FOLEY[ty]
-    x = f(e['k']) if 'k' in e and ty in ('bud', 'gulp', 'wave', 'splash') else f()
+    x = f(e['k']) if 'k' in e and ty in ('bud', 'gulp', 'wave', 'splash') else (f(e['i']) if ty == 'stamp' else f())
     pan = {'clang': .2, 'pssht': -.1, 'clink': 0, 'jar': .3 * ((e.get('i', 0) % 2) * 2 - 1)}.get(ty, 0)
     if ty == 'slide':   # four cans sliding in from four corners
         for i, p in enumerate([-.7, .7, .6, -.6]): add(fol, slide(1.8 - i * .1).astype(np.float32), e['t'] + i * .12, gain * .7, p)

@@ -5,7 +5,7 @@
 2
 00:00:03,200 --> 00:00:06,800
 Fermentada con cariño
-en Poblenou, Barcelona.
+en Barcelona.
 
 3
 00:00:07,200 --> 00:00:10,800
@@ -23,5 +23,4 @@ Share the LŌV.
 
 6
 00:00:19,700 --> 00:00:24,800
-LŌV Ferments.
 Kombucha sin bullshit.
