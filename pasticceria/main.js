@@ -278,5 +278,6 @@ window.render = t => {
   HUD.drawCounter(OX, t, COUNTER);
   const bt = HUD.drawButton(OX, t, BUTTON); if (bt) BOXES.push(bt);
 };
-window.TEXTS = t => { window.render(t); return BOXES.filter(b => b.y0 != null); };
+// text boxes only depend on t and the 2D overlay: TEXTS redraws the overlay without the (slow) 3D pass
+window.TEXTS = t => { OX.clearRect(0, 0, W, H); const bx = HUD.drawSigns(OX, t, SIGNS); const bt = HUD.drawButton(OX, t, BUTTON); if (bt) bx.push(bt); return bx.filter(b => b.y0 != null); };
 window.DUR = DUR; window.EV = EV; window.READY = true;

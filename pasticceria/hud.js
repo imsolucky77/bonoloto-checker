@@ -55,7 +55,8 @@ export function drawSigns(ctx, t, SIGNS) {
     const useB = s.flip != null && t >= s.flip && s.linesB;
     const img = card(s.id, s.style, useB ? s.linesB : s.lines, useB ? s.subB : s.sub, s.minW || 0);
     const b = hang(ctx, t, s, img, s.x ?? W / 2, s.y);
-    if (b && t > s.t0 + .32 && t < s.t1) boxes.push({ id: s.id + (useB ? 'B' : ''), text: (useB ? s.linesB : s.lines).join(' ') + ((useB ? s.subB : s.sub) ? ' ' + (useB ? s.subB : s.sub) : ''), x0: b.x0 + 20, y0: b.y0 + 20, x1: b.x1 - 20, y1: b.y1 - 20, t0: s.t0 });
+    const flipping = s.flip != null && Math.abs(t - s.flip) < .12;
+    if (b && b.y0 >= 0 && !flipping) boxes.push({ id: s.id + (useB ? 'B' : ''), text: (useB ? s.linesB : s.lines).join(' ') + ((useB ? s.subB : s.sub) ? ' ' + (useB ? s.subB : s.sub) : ''), x0: b.x0 + 20, y0: b.y0 + 20, x1: b.x1 - 20, y1: b.y1 - 20, t0: s.t0 });
   }
   return boxes;
 }
