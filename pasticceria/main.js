@@ -281,3 +281,5 @@ window.render = t => {
 // text boxes only depend on t and the 2D overlay: TEXTS redraws the overlay without the (slow) 3D pass
 window.TEXTS = t => { OX.clearRect(0, 0, W, H); const bx = HUD.drawSigns(OX, t, SIGNS); const bt = HUD.drawButton(OX, t, BUTTON); if (bt) bx.push(bt); return bx.filter(b => b.y0 != null); };
 window.DUR = DUR; window.EV = EV; window.READY = true;
+// readcheck only (?textsonly): skip the 3D pass, TEXTS draws the overlay by itself
+if (new URLSearchParams(location.search).has('textsonly')) window.render = () => {};
