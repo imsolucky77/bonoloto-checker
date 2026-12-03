@@ -1,0 +1,16 @@
+Recárgate de LŌV — LŌV Ferments, Christmas promo (30 s, 1080x1920, Spanish)
+
+Picture
+- Risograph look: draw.js / riso.js from the Lemo-Opuscar library (MIT); the "Risograph" style is used with the CC BY-NC permission granted for this project.
+- Every scene, place and object is drawn in code: Eixample façades, café, healthy spot, organic shop, tap bar, Christmas table, night street.
+- No AI-generated images. No photographs of real people; the only figures are drawn silhouettes and sleeved arms.
+- Brand assets used unchanged: the LŌV logo and the four can photos supplied by the client (Sunny, Tropical, Clara, Baya), printed through the riso plates.
+- The cargo bike is redrawn from the client's photo; its old web address is not shown.
+- Typeface: Montserrat (SIL Open Font License, see fonts/OFL-Montserrat.txt).
+
+Sound
+- Original score (music/score.py): kalimba, music box, nylon guitar and upright-bass physical models (core/audio/pluck.py), drums and sleigh bells synthesised with numpy. No samples.
+- All foley and ambience synthesised with numpy (mix.py).
+
+Copy
+- No prices, no health claims. Venue types and home delivery as described on lovferments.com. Call to action: lovferments.com.

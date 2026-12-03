@@ -6,19 +6,22 @@ import { g, W, H, clear, rect, rrect, line, circle, ellipse, poly, over, layer, 
 import { clamp, lerp, seg, ss, eio, eo, ei, back, hash } from '/core/lib.js';
 
 export const DUR = 30;
-export const SHOTS = [['winter', 0, 3.5], ['recharge', 3.5, 7.5], ['healthy', 7.5, 11.5], ['cool', 11.5, 15.5], ['xmas', 15.5, 19.5], ['city', 19.5, 24.5], ['end', 24.5, 30]];
+export const SHOTS = [['winter', 0, 3.5], ['recharge', 3.5, 7.5], ['cafe', 7.5, 10.1], ['healthy', 10.1, 12.7], ['shop', 12.7, 15.3], ['bar', 15.3, 17.9], ['xmas', 17.9, 21.4], ['bike', 21.4, 24.8], ['end', 24.8, 30]];
+const T = n => SHOTS.find(s => s[0] === n)[1];
 const shotAt = t => { for (let i = SHOTS.length - 1; i >= 0; i--) if (t >= SHOTS[i][1]) return [SHOTS[i], i]; return [SHOTS[0], 0]; };
 
 // ───────── texts (all words of the film; every line is a paper knockout on the plates) ─────────
 export const TXT = [
   { id: 'hook', t0: .1, t1: 3.5, lines: ['¿Batería baja', 'este invierno?'], y: 380, size: 96 },
   { id: 'rec', t0: 4.55, t1: 7.45, lines: ['Recárgate', 'de LŌV.'], y: 360, size: 118 },
-  { id: 'sanos', t0: 7.7, t1: 11.45, lines: ['En los sitios', 'más sanos…'], y: 360, size: 100 },
-  { id: 'cool', t0: 11.7, t1: 15.45, lines: ['…y en los', 'más cool.'], y: 360, size: 104 },
-  { id: 'xmas', t0: 15.7, t1: 19.45, lines: ['Esta Navidad,', 'cuídate.'], y: 360, size: 100 },
-  { id: 'bcn', t0: 19.8, t1: 24.45, lines: ['En los mejores sitios', 'de Barcelona.'], y: 340, size: 84 },
-  { id: 'cta', t0: 25.5, t1: 30.1, lines: ['Encuéntrala', 'cerca de ti'], y: 1290, size: 84 },
-  { id: 'ig', t0: 25.9, t1: 30.1, lines: ['@lovferments'], y: 1500, size: 64, weight: 700 },
+  { id: 'cafe', t0: 7.6, t1: 10.15, lines: ['En tu café', 'favorito'], y: 360, size: 104 },
+  { id: 'healthy', t0: 10.2, t1: 12.75, lines: ['En tu', 'healthy spot'], y: 360, size: 104 },
+  { id: 'shop', t0: 12.8, t1: 15.35, lines: ['En tu', 'tienda bio'], y: 360, size: 104 },
+  { id: 'bar', t0: 15.4, t1: 17.95, lines: ['Y de grifo,', 'en tu bar'], y: 360, size: 104 },
+  { id: 'xmas', t0: 18.0, t1: 21.45, lines: ['Esta Navidad,', 'cuídate.'], y: 360, size: 100 },
+  { id: 'bike', t0: 21.5, t1: 24.85, lines: ['Y si no sales,', 'te la llevamos.'], y: 360, size: 92 },
+  { id: 'cta', t0: 25.7, t1: 30.1, lines: ['Recárgate en'], y: 1330, size: 80 },
+  { id: 'web', t0: 25.85, t1: 30.1, lines: ['lovferments.com'], y: 1460, size: 92 },
 ];
 export let BOXES = [];
 
@@ -27,13 +30,15 @@ export const EV = [];
 const ev = (t, type, o = {}) => EV.push({ t, type, ...o });
 ev(0, 'amb', { kind: 'rain', t1: 3.6 }); ev(.6, 'beep'); ev(1.6, 'beep'); ev(2.6, 'beep');
 ev(3.5, 'drop'); ev(4.4, 'pssht'); ev(4.45, 'roller', { plate: 'pink' }); ev(4.7, 'roller', { plate: 'yellow' }); [5.0, 5.25, 5.5, 5.75].forEach((t, i) => ev(t, 'charge', { i }));
-ev(7.5, 'cut'); ev(7.8, 'place'); ev(11.5, 'cut'); ev(11.8, 'place'); ev(15.5, 'cut'); ev(17.5, 'clink'); ev(19.5, 'cut'); ev(20.0, 'lights');
-ev(24.5, 'cut'); [24.7, 24.85, 25.0, 25.15].forEach((t, i) => ev(t, 'stamp', { i })); ev(25.3, 'logo');
+for (const n of ['cafe', 'healthy', 'shop', 'bar']) { ev(T(n), 'cut'); ev(T(n) + .3, 'place'); }
+ev(T('bar') + .8, 'pour', { d: 1.4 }); ev(T('cafe') + .5, 'steam', { d: 1.8 });
+ev(T('xmas'), 'cut'); ev(T('xmas') + 2.0, 'clink'); ev(T('bike'), 'cut'); ev(T('bike') + .1, 'bike', { d: 1.4 }); ev(T('bike') + 1.5, 'brake'); ev(T('bike') + 2.0, 'lid'); [2.25, 2.4, 2.55].forEach((d, i) => ev(T('bike') + d, 'pop', { i }));
+ev(T('end'), 'cut'); [.2, .35, .5, .65].forEach((d, i) => ev(T('end') + d, 'stamp', { i })); ev(T('end') + .8, 'logo');
 TXT.forEach(s => ev(s.t0, 'sign'));
-ev(7.5, 'amb', { kind: 'cafe', t1: 15.5 }); ev(15.5, 'amb', { kind: 'dinner', t1: 19.5 }); ev(19.5, 'amb', { kind: 'street', t1: 24.5 });
+ev(7.5, 'amb', { kind: 'cafe', t1: T('xmas') }); ev(T('xmas'), 'amb', { kind: 'dinner', t1: T('bike') }); ev(T('bike'), 'amb', { kind: 'street', t1: T('end') });
 
 // ───────── print parameters ─────────
-const KICKS = [[3.5, 10], [4.45, 9], [5, 4], [5.5, 4], [7.5, 8], [11.5, 8], [15.5, 8], [17.5, 12], [19.5, 8], [24.5, 9], [24.7, 5], [25, 5]];
+const KICKS = [[3.5, 10], [4.45, 9], [5, 4], [5.5, 4], [7.5, 8], [10.1, 8], [12.7, 8], [15.3, 8], [17.9, 8], [19.9, 12], [21.4, 8], [23.4, 6], [24.8, 9], [25, 5], [25.3, 5]];
 function regist(t) {
   const st = shotAt(t)[1] + 1, base = [[0, 0], [3, -2], [-3, 2.5]];
   const off = base.map((b, i) => [b[0] + (hash(st * 3 + i) - .5) * (i ? 3 : 1), b[1] + (hash(st * 7 + i + 50) - .5) * (i ? 3 : 1)]);
@@ -141,6 +146,21 @@ function sRecharge(t) {
   bubbles(t + 7, 23, 12, 60, 1020, 200, 1700, 360, 620, 14, 44);
   id();
 }
+// ───────── 3a. The café, 7.5–10.1: an espresso machine, cups, steam, the Sunny can on the counter ─────────
+function sCafe(t) {
+  const u = t - T('cafe');
+  clear([0, .15, .45]);
+  cam(lerp(1.06, 1, eio(seg(u, 0, 2.6))), 540, 1200);
+  for (let i = 0; i < 5; i++) rect(-50, 560 + i * 70, W + 100, 8, [.1, .25, .5]);   // tiled wall
+  for (let r = 0; r < 2; r++) for (let i = 0; i < 6; i++) { const x = 120 + i * 150, y = 620 + r * 170; rect(x - 50, y + 60, 120, 10, [.4, .3, .3]); rrect(x - 30, y, 60, 60, 10, [0, .05, .15]); }
+  rect(-50, 1300, W + 100, 700, [.15, .4, .65]); rect(-50, 1300, W + 100, 34, [.3, .55, .75]);
+  // espresso machine
+  rrect(120, 980, 380, 320, 30, [.35, .2, .15]); rrect(140, 1000, 340, 90, 16, [.15, .1, .05]); for (const x of [220, 400]) { rect(x - 14, 1090, 28, 70, [.8, .7, .5]); }
+  for (const x of [220, 400]) { rrect(x - 40, 1230, 80, 70, 14, [0, 0, 0]); rrect(x - 40, 1230, 80, 70, 14, [.05, .05, .1]); }
+  for (let i = 0; i < 3; i++) { const k = ((u * .7 + i * .33) % 1); curve([[220 + Math.sin(k * 6 + i) * 14, 1220 - k * 160], [220 + Math.sin(k * 6 + i + 1) * 20, 1180 - k * 160], [220, 1140 - k * 160]], 8 * (1 - k), [0, 0, 0]); }
+  const k = back(seg(u, .2, .6), 1.4); canImg('sunny', 760, lerp(1500, 1318, k), .82);
+  id();
+}
 // ───────── 3. The healthy spot, 7.5–11.5 ─────────
 function plant(x, y, s, sway, t) {
   for (let i = 0; i < 7; i++) { const a = -Math.PI / 2 + (i - 3) * .32 + Math.sin(t * 1.3 + i) * .04 * sway, L = (150 + hash(i * 5 + x) * 90) * s;
@@ -148,7 +168,7 @@ function plant(x, y, s, sway, t) {
   rrect(x - 60 * s, y - 10, 120 * s, 110 * s, 12, [.2, .65, .35]);
 }
 function sHealthy(t) {
-  const u = t - 7.5;
+  const u = t - T('healthy');
   clear([0, .1, .28]);
   cam(lerp(1, 1.08, eio(seg(u, 0, 4))), 540, 1200, lerp(20, -20, seg(u, 0, 4)));
   // the window: the cold city outside, still Teal
@@ -164,12 +184,28 @@ function sHealthy(t) {
   for (let i = 0; i < 12; i++) blob([[220 + i * 20, 1286], [240 + i * 20, 1230 - hash(i) * 40], [262 + i * 20, 1286]], [.7, 0, .9]);
   for (let i = 0; i < 5; i++) circle(230 + i * 50, 1270, 16, [0, .85, .5]);
   plant(870, 1300, .9, 1, t);
-  const k = back(seg(u, .2, .6), 1.4); canImg('sunny', 620, lerp(1500, 1318, k), .82);
+  const k = back(seg(u, .2, .6), 1.4); canImg('baya', 620, lerp(1500, 1318, k), .82);
+  id();
+}
+// ───────── 3c. The organic shop, 12.7–15.3: shelves of jars and bulk bins, a basket of fruit, the Clara can ─────────
+function sShop(t) {
+  const u = t - T('shop');
+  clear([.05, .05, .25]);
+  cam(lerp(1, 1.07, eio(seg(u, 0, 2.6))), 540, 1150, lerp(-20, 20, seg(u, 0, 2.6)));
+  for (let r = 0; r < 4; r++) {
+    const y = 640 + r * 190; rect(40, y + 120, 1000, 18, [.2, .45, .7]);
+    for (let i = 0; i < 7; i++) { const x = 100 + i * 140, h = 90 + hash(r * 9 + i) * 30, c = [[0, .5, .9], [.6, 0, .9], [0, .75, .5], [0, .3, .5], [.5, .45, 0]][(r + i) % 5];
+      rrect(x - 40, y + 120 - h, 80, h, 10, [.08, .05, .1]); rect(x - 34, y + 120 - h * .7, 68, h * .7 - 6, c); rect(x - 30, y + 116 - h, 60, 12, [.6, .5, .1]); }
+  }
+  rect(-50, 1300, W + 100, 700, [.2, .5, .75]); rect(-50, 1300, W + 100, 30, [.35, .6, .8]);
+  // a basket of oranges and pears
+  poly([[110, 1230], [430, 1230], [400, 1320], [140, 1320]], [.3, .55, .8]); for (let i = 0; i < 8; i++) { const x = 150 + (i % 4) * 75, y = 1210 - Math.floor(i / 4) * 40; circle(x, y, 34, i % 3 ? [0, .55, 1] : [.6, 0, .9]); }
+  const k = back(seg(u, .2, .6), 1.4); canImg('clara', 720, lerp(1500, 1318, k), .82);
   id();
 }
 // ───────── 4. The cool spot, 11.5–15.5 ─────────
 function sCool(t) {
-  const u = t - 11.5;
+  const u = t - T('bar');
   clear([.75, .45, 0]);
   cam(lerp(1.08, 1, eio(seg(u, 0, 4))), 540, 1100);
   // a wall of neon: pink tubes overprinted, flickering on
@@ -183,14 +219,21 @@ function sCool(t) {
   for (let i = 0; i < 4; i++) ellipse(270, 1180, 160 - i * 30, 37 - i * 7, 0, i % 2 ? [.9, .7, .35] : [1, .8, .4]);
   const ang = t * 4; ellipse(270 + Math.cos(ang) * 120, 1180 + Math.sin(ang) * 28, 14, 5, 0, [0, 0, 0]);
   ellipse(270, 1180, 34, 9, 0, [0, 1, .4]); line([[470, 1150], [400, 1190], [330, 1185]], 8, [0, 0, 0]);
-  const k = back(seg(u, .2, .6), 1.4); canImg('baya', 760, lerp(1500, 1318, k), .82);
+  // the tap: a chrome tower with a LŌV handle, the glass fills with amber kombucha
+  rect(600, 1000, 70, 300, [.35, .2, .15]); rrect(580, 990, 330, 60, 20, [.35, .2, .15]); rect(860, 1040, 30, 70, [.35, .2, .15]);
+  rrect(700, 820, 50, 180, 20, [0, 1, .3]);
+  const pr = seg(u, .8, 2.2); if (pr > 0 && pr < 1) rect(868, 1110, 14, 150, [0, .45, 1]);
+  poly([[810, 1150], [940, 1150], [925, 1310], [825, 1310]], [.08, .05, .1]);
+  const lv = 1310 - 150 * ss(pr); poly([[818 + (1310 - lv) * .1, lv], [932 - (1310 - lv) * .1, lv], [925, 1306], [825, 1306]], [0, .55, 1]);
+  if (pr > .3) for (let i = 0; i < 6; i++) circle(840 + hash(i) * 70, lv + 20 + ((t * 120 + i * 30) % 120), 4, [0, 0, 0]);
+  const k = back(seg(u, .2, .6), 1.4); canImg('tropical', 470, lerp(1500, 1318, k), .7);
   id();
 }
 // ───────── 5. Christmas dinner, 15.5–19.5: a garland, candles, three hands raise their cans and clink ─────────
 function sXmas(t) {
-  const u = t - 15.5;
+  const u = t - T('xmas'), X = T('xmas');
   clear([.12, .12, .3]);
-  cam(lerp(1, 1.06, eio(seg(u, 0, 4))), 540, 1000);
+  cam(lerp(1, 1.06, eio(seg(u, 0, 3.5))), 540, 1000);
   // window with the city's lights and a garland
   rect(60, 260, 960, 760, [.7, .7, .15]); for (let i = 0; i < 26; i++) { const x = 100 + hash(i * 3) * 880, y = 320 + hash(i * 5) * 640; circle(x, y, 8 + hash(i) * 10, [0, .2, 1]); }
   const gar = []; for (let i = 0; i <= 20; i++) gar.push([40 + i * 50, 250 + Math.sin(i / 20 * Math.PI) * 90]);
@@ -202,7 +245,7 @@ function sXmas(t) {
   // three hands with three cans, rising and meeting in the middle
   const tt = step(t), cans = ['sunny', 'tropical', 'clara'], base = [[60, 2300], [540, 2400], [1020, 2300]], meet = [[330, 1060], [540, 1010], [750, 1060]];
   for (let i = 0; i < 3; i++) {
-    const k = eio(seg(tt, 15.7 + i * .15, 17.45)), clk = t > 17.5 ? -14 * Math.exp(-(t - 17.5) * 9) * Math.cos((t - 17.5) * 40) : 0;
+    const k = eio(seg(tt, X + .2 + i * .15, X + 1.95)), clk = t > X + 2 ? -14 * Math.exp(-(t - X - 2) * 9) * Math.cos((t - X - 2) * 40) : 0;
     const hx = lerp(base[i][0], meet[i][0], k) + (i - 1) * clk, hy = lerp(base[i][1], meet[i][1], k), a = Math.asin((hx - base[i][0]) / Math.hypot(hx - base[i][0], base[i][1] - hy));
     layer(() => {
       g.save(); g.translate(hx, hy); g.rotate(a);
@@ -216,33 +259,46 @@ function sXmas(t) {
       g.restore();
     }, 5);
   }
-  if (t >= 17.5) { const k = t - 17.5; over(() => { [[1, 0, 0], [0, 1, 0], [0, 0, 1]].forEach((c, i) => { const r = 30 + eo(clamp(k * 1.6)) * (260 + i * 80), w = 22 * (1 - clamp(k * 1.2)); if (w > .5) ring(540, 900, r, w, c); }); }); }
+  if (t >= X + 2) { const k = t - X - 2; over(() => { [[1, 0, 0], [0, 1, 0], [0, 0, 1]].forEach((c, i) => { const r = 30 + eo(clamp(k * 1.6)) * (260 + i * 80), w = 22 * (1 - clamp(k * 1.2)); if (w > .5) ring(540, 900, r, w, c); }); }); }
   id();
 }
-// ───────── 6. Barcelona at Christmas, 19.5–24.5: a lit street canopy, the city behind ─────────
-function sCity(t) {
-  const u = t - 19.5;
+// ───────── 6. The delivery: the LŌV cargo bike rides down a street lit for Christmas, stops, the lid opens, cans pop out ─────────
+function cargoBike(x, y, lid, t, moving) {
+  const wr = 70, sp = moving ? t * 9 : 0;
+  for (const wx of [-300, 230]) { circle(x + wx, y - wr, wr, [1, 1, 1]); circle(x + wx, y - wr, wr - 14, [0, 0, 0]); for (let k = 0; k < 6; k++) { const a = sp + k * Math.PI / 3; line([[x + wx, y - wr], [x + wx + Math.cos(a) * (wr - 14), y - wr + Math.sin(a) * (wr - 14)]], 3, [.8, .8, .8]); } circle(x + wx, y - wr, 10, [1, 1, 1]); }
+  line([[x - 300, y - wr], [x - 200, y - 230], [x - 60, y - 230]], 16, [1, 1, 1]); line([[x - 200, y - 230], [x - 230, y - 300]], 14, [1, 1, 1]); rrect(-286 + x, y - 316, 100, 24, 10, [1, 1, 1]);   // frame, seat
+  line([[x - 120, y - 300], [x - 110, y - 380]], 12, [1, 1, 1]); line([[x - 150, y - 385], [x - 70, y - 385]], 12, [1, 1, 1]);   // handlebar
+  // the box: black, the logo knocked out in paper white
+  poly([[x - 60, y - 380], [x + 330, y - 380], [x + 320, y - 120], [x - 40, y - 120]], [1, 1, 1]);
+  logoInk(x + 135, y - 250, 280, [0, 0, 0]);
+  g.save(); g.translate(x - 60, y - 380); g.rotate(-lid * 1.35); rect(0, -50, 390, 56, [1, 1, 1]); rect(20, -40, 350, 8, [.6, .6, .6]); g.restore();
+}
+function sBike(t) {
+  const u = t - T('bike');
   clear([.8, .15, 0]);
-  cam(lerp(1, 1.1, eio(seg(u, 0, 5))), 540, 1100);
-  sagrada(540, 1100, 1.1, [.95, .35, .05]);
+  cam(lerp(1, 1.06, eio(seg(u, 0, 3.4))), 540, 1100);
+  sagrada(540, 1100, 1.0, [.95, .35, .05]);
   facade(-80, 760, 360, 1100, [.92, .3, 0], [1, .45, .1], [0, .1, .8], 21); facade(800, 700, 380, 1200, [.9, .28, 0], [1, .45, .1], [0, .1, .8], 27);
-  rect(-50, 1600, W + 100, 500, [.6, .2, .1]);
-  // the canopy of Christmas lights over the street: strings converging to the vanishing point, lighting up one by one
+  rect(-50, 1560, W + 100, 500, [.6, .2, .1]); rect(-50, 1560, W + 100, 10, [.9, .4, .2]);
   const vp = [540, 1060];
-  for (let s = 0; s < 7; s++) {
-    const yy = 380 + s * 90, sag = 50 - s * 5, k = seg(u, .4 + s * .12, .7 + s * .12), w = 640 - s * 70;
-    const pts = []; for (let i = 0; i <= 16; i++) { const f = i / 16; pts.push([lerp(vp[0] - w, vp[0] + w, f), yy + Math.sin(f * Math.PI) * sag]); }
+  for (let s2 = 0; s2 < 6; s2++) {
+    const yy = 400 + s2 * 95, sag = 50 - s2 * 5, w = 640 - s2 * 70, pts = [];
+    for (let i = 0; i <= 16; i++) { const f = i / 16; pts.push([lerp(vp[0] - w, vp[0] + w, f), yy + Math.sin(f * Math.PI) * sag]); }
     line(pts, 3, [1, .5, .2]);
-    for (let i = 0; i <= 16; i += 2) { if (i / 16 > k) break; const [x, y] = pts[i]; circle(x, y + 6, 9 - s * .6, [0, (i + s) % 3 === 0 ? 1 : .1, 1]); over(() => circle(x, y + 6, 26 - s * 2, [0, 0, .4])); }
+    for (let i = 0; i <= 16; i += 2) { const [x, y] = pts[i], tw = .7 + .3 * Math.sin(t * 6 + i + s2); circle(x, y + 6, 9 - s2 * .6, [0, (i + s2) % 3 === 0 ? 1 : .1, 1]); over(() => circle(x, y + 6, (26 - s2 * 2) * tw, [0, 0, .4])); }
   }
-  // a can on a balcony rail in the foreground
-  rect(-50, 1430, 620, 20, [1, .6, .2]); for (let i = 0; i < 9; i++) rect(i * 64, 1450, 10, 160, [1, .6, .2]);
-  canImg('clara', 300, 1432, .62);
+  // a door on the right where it stops
+  rect(860, 1220, 180, 340, [.5, .6, .1]); circle(880, 1400, 8, [0, 0, 1]);
+  const ride = eo(seg(u, .1, 1.5)), bx = lerp(-500, 470, ride), bob = ride < 1 ? Math.sin(t * 18) * 3 : 0;
+  layer(() => cargoBike(bx, 1580 + bob, ss(seg(u, 2.0, 2.3)), t, ride < 1), 6);
+  // three cans spring out of the box
+  [['sunny', -90], ['clara', 0], ['baya', 90]].forEach(([n, dx], i) => { const k = seg(u, 2.25 + i * .15, 2.75 + i * .15); if (k <= 0) return;
+    const y = 1200 - Math.sin(Math.min(1, k) * Math.PI) * 180 - 60 * eo(k); canImg(n, bx + 135 + dx * 1.3 * eo(k), y, .3, (i - 1) * .25 * (1 - k)); });
   id();
 }
 // ───────── 7. End, 24.5–30: logo, the four cans, the call to action ─────────
 function sEnd(t) {
-  const u = t - 24.5;
+  const u = t - T('end');
   clear([0, 0, 0]);
   bubbles(t, 41, 22, 40, 1040, 200, 1800, 120, 260, 6, 22, [0, .25, .35]);
   // logo: a Pink hit out of register, then Teal in register (a dark two-ink print)
@@ -252,7 +308,7 @@ function sEnd(t) {
   names.forEach((n, i) => { const k = back(seg(u, .2 + i * .15, .5 + i * .15), 2.2); if (k > 0) canImg(n, 180 + i * 240, lerp(1500, 1110, k) , .5); });
 }
 
-const SCENE = { winter: sWinter, recharge: sRecharge, healthy: sHealthy, cool: sCool, xmas: sXmas, city: sCity, end: sEnd };
+const SCENE = { winter: sWinter, recharge: sRecharge, cafe: sCafe, healthy: sHealthy, shop: sShop, bar: sCool, xmas: sXmas, bike: sBike, end: sEnd };
 // the words: a paper knockout with a Pink double-hit slightly out of register; they arrive with a roller wipe from the left
 function words(t) {
   BOXES = [];
