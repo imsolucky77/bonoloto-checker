@@ -11,7 +11,7 @@ import * as A from './art.js';
 import { B, FLAV, PAN } from './art.js';
 import * as HUD from './hud.js';
 
-const W = 1080, H = 1920, DUR = 25;
+const W = 1080, H = 1920, DUR = 42.5;
 const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
 renderer.setSize(W, H); renderer.setPixelRatio(1);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -58,7 +58,9 @@ const tea = await prop('tea_set_01', .05, -.02, 1, 0);
 
 // ---------- the book ----------
 const book = makeBook(A.coverCanvases()); scene.add(book.root); book.setOpen(Math.PI / 2);
-const TURN = [1.5, 4.0, 6.5, 9.0, 11.5, 14.0, 16.5, 21.0];
+// each page lasts as long as its words need to be read (chars/12 + 1 s); page turns on the bar lines of the 6/8 (1 bar = 1.0 s)
+const TURN = [4.0, 8.0, 14.5, 19.0, 23.0, 27.0, 31.0, 37.5];
+const GLZ = [1.0, .6, .6, .6], TOP = [2.0, 1.2, 1.2, 1.2];   // glaze / toppings delay after each flavour page opens
 const spreadAt = t => { let s = 0; for (let i = 0; i < TURN.length; i++) if (t >= TURN[i]) s = i + 1; return s; };
 const SP = [
   { sky: A.plainpage(B.noche, 3), ground: A.plainpage('#18223b', 4) },
@@ -103,7 +105,7 @@ const PANS = FLAV.map((f, i) => {
     const m = cutMesh(A.topping(f.top, 100 + j + i * 50)); const u = (R() - .5) * 2, yy = PAN.caseH + .044 - u * u * .022 - R() * .014;
     m.userData.to = [u * .043, yy, ZP + .0035 + R() * .001]; m.userData.rz = (R() - .5) * 2.4; m.userData.d = R() * .35; book.stage.add(m); tops.push(m);
   }
-  return { s, f, domeP, caseP, glazeP, tops, T: TURN[s - 1] };
+  return { s, f, domeP, caseP, glazeP, tops, T: TURN[s - 1], g: GLZ[i], tp: TOP[i] };
 });
 // 6 · Luca: his photo opens like a door on a hinge, a tricolour ribbon below
 const lucaHinge = new THREE.Group(); lucaHinge.position.set(-.046, 0, ZP); book.stage.add(lucaHinge);
@@ -132,7 +134,7 @@ const addMat = (map, col) => new THREE.MeshBasicMaterial({ map, color: col, tran
 const quad = new THREE.PlaneGeometry(1, 1);
 const bb = fn => (i, t) => { const p = fn(i, t); if (p) { const e = new THREE.Euler().setFromQuaternion(cam.quaternion); p.rx = e.x; p.ry = e.y; p.rz = e.z + (p.spin || 0); } return p; };
 const PS = [];
-const BURSTS = [[1.55, 0, .07, 70, 1.6], [21.3, 0, .1, 60, 1.4]];   // [t0, x, y, n, life]
+const BURSTS = [[TURN[0] + .05, 0, .07, 70, 1.6], [TURN[7] + .3, 0, .1, 60, 1.4]];   // [t0, x, y, n, life]
 for (const [t0, bx, by, n, life] of BURSTS) {
   const p = particles(quad, addMat(starTex, new THREE.Color(2.4, 1.9, .9)), n, bb((i, t) => {
     const R = mulberry(i * 13 + t0 * 10), k = (t - t0 - R() * .25) / life; if (k < 0 || k > 1) return null;
@@ -142,12 +144,12 @@ for (const [t0, bx, by, n, life] of BURSTS) {
   book.stage.add(p); PS.push(p);
 }
 const fallStars = particles(quad, addMat(starTex, new THREE.Color(2.2, 1.8, .9)), 70, bb((i, t) => {
-  if (t < 21.1) return null; const R = mulberry(i * 7 + 3), per = 2.2 + R() * 1.6, k = ((t - 21.1 + R() * per) % per) / per;
-  return { x: (R() - .5) * .3, y: .3 - k * .3, z: .03 + R() * .2, s: .0045 * (.5 + R()) * Math.min(1, (t - 21.1) * 3), spin: t * 2 + i };
+  const T8 = TURN[7] + .1; if (t < T8) return null; const R = mulberry(i * 7 + 3), per = 2.2 + R() * 1.6, k = ((t - T8 + R() * per) % per) / per;
+  return { x: (R() - .5) * .3, y: .3 - k * .3, z: .03 + R() * .2, s: .0045 * (.5 + R()) * Math.min(1, (t - T8) * 3), spin: t * 2 + i };
 }));
 book.stage.add(fallStars); PS.push(fallStars);
 const garGlow = particles(quad, addMat(glowTex, new THREE.Color(1.6, 1.15, .5)), 15, bb((i, t) => {
-  if (spreadAt(t) !== 7) return null; const on = seg(t, 17.5 + i * .03, 17.6 + i * .03); if (on <= 0) return null;
+  if (spreadAt(t) !== 7) return null; const on = seg(t, TURN[6] + 1.4 + i * .03, TURN[6] + 1.5 + i * .03); if (on <= 0) return null;
   const b = BULBS[i].g, v = new THREE.Vector3(); b.getWorldPosition(v); book.stage.worldToLocal(v);
   return { x: v.x, y: v.y - .006, z: v.z + .003, s: .022 * on * (.85 + .15 * Math.sin(t * 5 + i * 2)) };
 }));
@@ -162,16 +164,21 @@ const fill = new THREE.DirectionalLight('#ffd6a8', .35); fill.position.set(.4, .
 const shopGlow = new THREE.PointLight('#ffb560', 0, .25, 2); shopGlow.position.set(.01, .06, .08); book.stage.add(shopGlow);
 
 // ---------- camera: one key list per shot (pos xyz, target xyz, fov, aperture) ----------
+const FA = (z0 = .64, z1 = .60) => [[0, [0, .165, z0, 0, .078, .1, 34, 1.6]], [2.2, [0, .158, z1, 0, .078, .1, 34, 1.6]]];   // frontal
+const FB = (sx = 1) => [[0, [.09 * sx, .12, .5, 0, .072, .11, 34, 1.9]], [2.6, [.075 * sx, .115, .47, 0, .072, .11, 34, 1.9]]];   // closer, from the side
+const FC = () => [[0, [-.05, .23, .6, 0, .07, .1, 34, 1.5]], [2.6, [-.04, .22, .57, 0, .07, .1, 34, 1.5]]];   // higher 3/4
 const SHOTS = [
-  [0, [[0, [0, .16, .62, 0, .07, .12, 34, 1.6]], [1.5, [0, .15, .57, 0, .068, .12, 34, 1.6]]]],
-  [1.28, [[0, [0, .165, .64, 0, .078, .1, 34, 1.6]], [2.7, [0, .158, .60, 0, .078, .1, 34, 1.6]]]],
-  [3.78, [[0, [0, .165, .64, 0, .078, .1, 34, 1.6]], [2.7, [0, .158, .60, 0, .078, .1, 34, 1.6]]]],
-  [6.28, [[0, [0, .165, .64, 0, .078, .1, 34, 1.6]], [2.7, [0, .158, .60, 0, .078, .1, 34, 1.6]]]],
-  [8.78, [[0, [0, .165, .64, 0, .078, .1, 34, 1.6]], [2.7, [0, .158, .60, 0, .078, .1, 34, 1.6]]]],
-  [11.28, [[0, [0, .165, .64, 0, .078, .1, 34, 1.6]], [2.7, [0, .158, .60, 0, .078, .1, 34, 1.6]]]],
-  [13.78, [[0, [0, .165, .64, 0, .078, .1, 34, 1.6]], [2.7, [0, .158, .60, 0, .078, .1, 34, 1.6]]]],
-  [16.28, [[0, [0, .13, .62, .005, .1, .05, 34, 1.6]], [.6, [0, .13, .58, .005, .1, .05, 34, 1.6]], [2.2, [0, .2, .92, 0, .118, .05, 34, 1.3]], [4.7, [.015, .19, .88, 0, .118, .05, 34, 1.3]]]],
-  [20.78, [[0, [0, .17, .74, 0, .083, .09, 34, 1.5]], [1.2, [0, .16, .68, 0, .083, .09, 34, 1.5]], [4.3, [0, .155, .64, 0, .083, .09, 34, 1.5]]]],
+  [0, [[0, [0, .16, .62, 0, .07, .12, 34, 1.6]], [2, [0, .15, .58, 0, .068, .12, 34, 1.6]]]],
+  [2.0, [[0, [.06, .11, .52, 0, .048, .12, 34, 1.9]], [2, [.05, .105, .49, 0, .048, .12, 34, 1.9]]]],
+  [3.78, FA()], [6.0, FB(-1)],
+  [7.78, FA()], [10.0, FB()], [12.0, FC()],
+  [14.28, FA()], [16.5, FB(-1)],
+  [18.78, FA()], [21.0, FB()],
+  [22.78, FA()], [25.0, FB(-1)],
+  [26.78, FA()], [29.0, [[0, [0, .13, .5, 0, .085, .1, 34, 2]], [2, [0, .128, .47, 0, .085, .1, 34, 2]]]],
+  [30.78, [[0, [0, 1.15, 1.45, 0, .02, .1, 34, .45]], [.9, [0, 1.1, 1.4, 0, .025, .1, 34, .45]], [2.2, [0, .16, .78, .005, .1, .05, 34, 1.3]], [4.2, [.01, .17, .8, 0, .115, .05, 34, 1.3]]]],
+  [35.0, [[0, [.12, .12, .5, .03, .09, .08, 34, 1.7]], [2.5, [.1, .12, .47, .03, .09, .08, 34, 1.7]]]],
+  [37.28, [[0, [0, .17, .74, 0, .083, .09, 34, 1.5]], [1.2, [0, .16, .68, 0, .083, .09, 34, 1.5]], [5.2, [0, .153, .63, 0, .083, .09, 34, 1.5]]]],
 ].map(([t0, k]) => [t0, track(k)]);
 function camAt(t) {
   let s = SHOTS[0]; for (const S of SHOTS) if (t >= S[0]) s = S;
@@ -182,31 +189,32 @@ function camAt(t) {
 
 // ---------- texts ----------
 const SIGNS = [
-  { id: 'hook', t0: .05, t1: 1.3, style: 'hook', lines: ['¿Otra vez panettone', 'del súper?'], y: 300 },
-  { id: 's2', t0: 1.7, t1: 3.78, style: 'title', lines: ['Este año, regala', 'uno de verdad.'], y: 290 },
-  { id: 'head', t0: 4.1, t1: 5.15, style: 'title', lines: ['4 sabores'], sub: '¿cuál eliges?', y: 290 },
-  { id: 'f1', t0: 5.25, t1: 6.25, style: 'title', lines: ['Clásico'], sub: 'el de toda la vida', y: 290 },
-  { id: 'f2', t0: 6.72, t1: 8.75, style: 'title', lines: ['Pistacho'], sub: 'crema y granillo de pistacho', y: 290 },
-  { id: 'f3', t0: 9.22, t1: 11.25, style: 'choc', lines: ['Chocolate'], sub: 'para los más golosos', y: 290 },
-  { id: 'f4', t0: 11.72, t1: 13.75, style: 'title', lines: ['Avellana'], sub: 'tostada y crujiente', y: 290 },
-  { id: 'luca', t0: 14.22, t1: 16.25, style: 'title', lines: ['Luca Illiano'], sub: 'maestro pastelero', y: 290 },
-  { id: 'calle', t0: 18.3, t1: 20.75, style: 'title', lines: ['Carrer de Verdi, 58'], sub: 'Te esperamos aquí.', y: 290 },
-  { id: 'fin', t0: 21.55, t1: 24.95, style: 'dark', lines: ['Buon Natale'], linesB: ['Verdi, 58 · Gràcia'], flip: 23.0, y: 280, minW: 760 },
+  { id: 'hook', t0: .05, t1: 3.75, style: 'hook', lines: ['¿Otra vez panettone', 'del súper?'], y: 300 },
+  { id: 's2', t0: 4.2, t1: 7.75, style: 'title', lines: ['Este año, regala', 'uno de verdad.'], y: 290 },
+  { id: 'head', t0: 8.15, t1: 11.1, style: 'title', lines: ['4 sabores'], sub: '¿cuál eliges?', y: 290 },
+  { id: 'f1', t0: 11.2, t1: 14.25, style: 'title', lines: ['Clásico'], sub: 'el de toda la vida', y: 290 },
+  { id: 'f2', t0: 14.7, t1: 18.75, style: 'title', lines: ['Pistacho'], sub: 'crema y granillo de pistacho', y: 290 },
+  { id: 'f3', t0: 19.2, t1: 22.75, style: 'choc', lines: ['Chocolate'], sub: 'para los más golosos', y: 290 },
+  { id: 'f4', t0: 23.2, t1: 26.75, style: 'title', lines: ['Avellana'], sub: 'tostada y crujiente', y: 290 },
+  { id: 'luca', t0: 27.2, t1: 30.75, style: 'title', lines: ['Luca Illiano'], sub: 'maestro pastelero', y: 290 },
+  { id: 'calle', t0: 33.0, t1: 37.25, style: 'title', lines: ['Carrer de Verdi, 58'], sub: 'Te esperamos aquí.', y: 290 },
+  { id: 'fin', t0: 37.8, t1: 42.45, style: 'dark', lines: ['Buon Natale'], linesB: ['Verdi, 58 · Gràcia'], flip: 40.0, y: 280, minW: 760 },
 ];
-const COUNTER = { t0: 4.35, t1: 13.75, flips: [6.55, 9.05, 11.55], x: 920, y: 560 };
-const BEATS = []; for (let b = 22.5; b < 25; b += .5) BEATS.push(b);
-const BUTTON = { t0: 22.35, x: 540, y: 1465, beats: BEATS };
+const COUNTER = { t0: 8.35, t1: 26.75, flips: [TURN[2] + .05, TURN[3] + .05, TURN[4] + .05], x: 920, y: 560 };
+const BEATS = []; for (let b = 39.0; b < DUR; b += .5) BEATS.push(b);
+const BUTTON = { t0: 38.85, x: 540, y: 1465, beats: BEATS };
 
 // ---------- sound events ----------
+const T7 = TURN[6];
 const EV = [];
-EV.push({ t: .22, type: 'boxdrop' }, { t: .78, type: 'whoosh' }, { t: 1.0, type: 'stamp' }, { t: 1.55, type: 'sparkle', d: 1.6 }, { t: 21.3, type: 'sparkle', d: 1.4 });
+EV.push({ t: .22, type: 'boxdrop' }, { t: .78, type: 'whoosh' }, { t: 1.0, type: 'stamp' }, { t: TURN[0] + .05, type: 'sparkle', d: 1.6 }, { t: TURN[7] + .3, type: 'sparkle', d: 1.4 });
 TURN.forEach((T, i) => EV.push({ t: T - .24, type: 'page', i }));
 for (const p of PIECES) if (!p.manual) EV.push({ t: p.rise + .1, type: 'pop', s: p.spread });
-for (const P of PANS) { EV.push({ t: P.T + .5, type: 'glaze' }); EV.push({ t: P.T + 1.0, type: 'toppings', kind: P.f.top }); }
-EV.push({ t: 14.15, type: 'hinge' }, { t: 17.5, type: 'lights' }, { t: 18.0, type: 'pinfall' }, { t: 18.33, type: 'pinland' });
-COUNTER.flips.forEach(f => EV.push({ t: f, type: 'flip' })); EV.push({ t: 23.0, type: 'flip' }, { t: 22.35, type: 'button' });
+for (const P of PANS) { EV.push({ t: P.T + P.g, type: 'glaze' }); EV.push({ t: P.T + P.tp, type: 'toppings', kind: P.f.top }); }
+EV.push({ t: TURN[5] + .15, type: 'hinge' }, { t: T7 + .9, type: 'awning' }, { t: T7 + 1.4, type: 'lights' }, { t: T7 + 2.0, type: 'pinfall' }, { t: T7 + 2.33, type: 'pinland' }, { t: T7 - .1, type: 'whoosh' });
+COUNTER.flips.forEach(f => EV.push({ t: f, type: 'flip' })); EV.push({ t: 40.0, type: 'flip' }, { t: 38.85, type: 'button' });
 SIGNS.forEach(s => EV.push({ t: s.t0 + .2, type: 'sign' }));
-EV.push({ t: 0, type: 'amb', kind: 'room', t1: 25 }, { t: 16.3, type: 'amb', kind: 'street', t1: 21.1 });
+EV.push({ t: 0, type: 'amb', kind: 'room', t1: DUR }, { t: T7 + .3, type: 'amb', kind: 'street', t1: TURN[7] + .1 });
 EV.sort((a, b) => a.t - b.t);
 
 let BOXES = [];
@@ -227,35 +235,36 @@ window.render = t => {
   updatePieces(t);
   // hook: the box falls and bounces; the stamp comes down at 1.0 and lifts
   const fallK = seg(t, 0, .22), bounce = t > .22 ? Math.abs(Math.sin((t - .22) * 14)) * .012 * Math.exp(-(t - .22) * 9) : 0;
-  box.g.visible = t < 1.32; box.g.position.y = (1 - fallK * fallK) * .16 + bounce; box.g.rotation.z = (1 - fallK) * .25;
+  box.g.visible = t < TURN[0] - .2; box.g.position.y = (1 - fallK * fallK) * .16 + bounce; box.g.rotation.z = (1 - fallK) * .25;
   box.g.scale.y = t > .22 && t < .3 ? 1 - Math.sin(seg(t, .22, .3) * Math.PI) * .08 : 1;
   const stamped = t >= 1.0; box.inner.visible = !stamped; boxS.visible = stamped;
-  if (t > 1.15) { const k = ss(seg(t, 1.15, 1.32)); box.g.rotation.x = -Math.PI / 2 * k; }   // folds down before the turn
+  box.g.rotation.x = -Math.PI / 2 * ss(seg(t, TURN[0] - .4, TURN[0] - .22)); if (t > 1.0) box.g.rotation.z = Math.sin((t - 1.0) * 2.2) * .02 * Math.min(1, t - 1.0);   // folds down before the turn
   stampP.g.visible = t > .7 && t < 1.4;
   const sd = t < 1.0 ? ei(seg(t, .72, 1.0)) : 1 - eo(seg(t, 1.08, 1.36));
   stampP.g.position.set(.004, lerp(.2, .047, sd), ZP + .012); stampP.g.rotation.z = (1 - sd) * -.3;
   // flavours: glaze drops on the beat, toppings rain on the next
   for (const P of PANS) {
     const vis = sp === P.s, T = P.T;
-    const gk = back(seg(t, T + .5, T + .78), 1.6), fold = 1 - ss(seg(t, P.domeP.fold, P.domeP.fold + .18));
-    P.glazeP.g.visible = vis && t > T + .45; P.glazeP.g.position.y = PAN.caseH + .006 + (1 - gk) * .09; P.glazeP.g.rotation.x = -(Math.PI / 2) * (1 - fold);
+    const gk = back(seg(t, T + P.g, T + P.g + .28), 1.6), fold = 1 - ss(seg(t, P.domeP.fold, P.domeP.fold + .18));
+    P.glazeP.g.visible = vis && t > T + P.g - .05; P.glazeP.g.position.y = PAN.caseH + .006 + (1 - gk) * .09; P.glazeP.g.rotation.x = -(Math.PI / 2) * (1 - fold);
     P.glazeP.g.position.y -= (1 - fold) * .05;
     for (const m of P.tops) {
-      const [x, y, z] = m.userData.to, t0 = T + 1.0 + m.userData.d, k = seg(t, t0, t0 + .32);
+      const [x, y, z] = m.userData.to, t0 = T + P.tp + m.userData.d, k = seg(t, t0, t0 + .32);
       m.visible = vis && t > t0 && fold > .5;
       m.position.set(x, y + (1 - k * k) * .12 + (k >= 1 ? Math.abs(Math.sin((t - t0 - .32) * 18)) * .002 * Math.exp(-(t - t0 - .32) * 10) : 0), z);
       m.rotation.z = m.userData.rz + (1 - k) * 3;
     }
   }
   // Luca: the photo opens like a door
-  const lk = back(seg(t, 14.12, 14.6), 1.4) * (1 - ss(seg(t, TURN[6] - .4, TURN[6] - .22)));
+  const lk = back(seg(t, TURN[5] + .12, TURN[5] + .6), 1.4) * (1 - ss(seg(t, TURN[6] - .4, TURN[6] - .22)));
   lucaHinge.visible = sp === 6 && lk > .01; lucaHinge.rotation.y = -(Math.PI / 2) * (1 - lk);
   // street: awning folds out, lights come on, the pin drops
-  awnG.rotation.x = .1 + .5 * back(seg(t, 16.9, 17.3), 1.5);
-  for (const b of BULBS) { const on = t > 17.5 + b.i * .03; b.on.visible = on; b.off.visible = !on; }
-  shopGlow.intensity = sp === 7 ? .05 * ss(seg(t, 17.4, 17.8)) : 0;
-  const pk = t < 18.0 ? 0 : 1 - (1 - spring(t - 18.0, 6, .32));
-  pinG.visible = sp === 7 && t > 17.95; pinG.position.set(.009, lerp(.36, .152, Math.min(1.08, pk)), .045); pinG.rotation.z = Math.sin((t - 18) * 6) * .08 * Math.exp(-(t - 18) * 2);
+  const T7 = TURN[6];
+  awnG.rotation.x = .1 + .5 * back(seg(t, T7 + .9, T7 + 1.3), 1.5);
+  for (const b of BULBS) { const on = t > T7 + 1.4 + b.i * .03; b.on.visible = on; b.off.visible = !on; }
+  shopGlow.intensity = sp === 7 ? .05 * ss(seg(t, T7 + 1.3, T7 + 1.7)) : 0;
+  const tp0 = T7 + 2.0, pk = t < tp0 ? 0 : spring(t - tp0, 6, .32);
+  pinG.visible = sp === 7 && t > tp0 - .05; pinG.position.set(.009, lerp(.36, .152, Math.min(1.08, pk)), .045); pinG.rotation.z = Math.sin((t - tp0) * 6) * .08 * Math.exp(-(t - tp0) * 2);
   // particles
   for (const p of PS) p.userData.update(t);
   // camera

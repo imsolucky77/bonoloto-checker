@@ -1,0 +1,29 @@
+La Pasticceria di Gràcia: "Il libro di Natale" (Christmas promo, 42.5 s, 1080×1920, 30 fps)
+
+Picture
+- A pop-up book rendered in 3D with three.js (r170, MIT). Every paper piece (box, stamp, panettone, glazes, toppings, façade,
+  awning, garland, signs) is drawn in code (Canvas 2D) and cut out as paper. No generated (AI) images.
+- Client photos used untouched (uniform scale only, no redrawing, no retouching, letters unchanged):
+  assets/azulejo_logo.jpg (the logo), assets/panettone.jpg, assets/luca_illiano.jpg (used with Luca's agreement),
+  assets/entrada_tienda.jpg. assets/fachada_azulejo.jpg served only as a colour reference for the drawn façade.
+  The façade photo with the @infoviajera watermark was not used.
+- engine/ (book.js, paper.js, cutmesh.js, lib.js, post.js) is adapted from the Paper Pop-up Book demo of Lemo-Opuscar,
+  https://github.com/lemomo-ai/lemo-opuscar, MIT. tools/video_png.mjs is adapted from the same library (MIT).
+- Style followed: "Paper Pop-up Book" STYLE.md from Lemo-Opuscar (CC BY-NC 4.0, used under the library's permission
+  to make your own films, client films included).
+- Room lighting: three.js RoomEnvironment (MIT). Desk props from Poly Haven, CC0 (assets/polyhaven/SOURCES.md):
+  American walnut veneer, desk_lamp_arm_01, tea_set_01.
+
+Sound
+- Original score composed for this film (music/score.py): a Christmas tarantella in 6/8. Mandolin, upright-bass pizzicato
+  and music box synthesised with core/audio/pluck.py (physical modelling, Lemo-Opuscar, MIT); accordion, tambourine,
+  sleigh bells, thud and cymbal synthesised with numpy. No samples.
+- Paper foley and ambience synthesised procedurally (mix.py, helpers from core/audio/sfx.py, Lemo-Opuscar, MIT).
+- No voice-over.
+
+Fonts
+- Poppins Bold, Indian Type Foundry, SIL Open Font License 1.1 (fonts/OFL-Poppins.txt).
+- Cormorant, Christian Thalmann, SIL Open Font License 1.1 (fonts/OFL-Cormorant.txt).
+
+Tools
+- Rendering: Chromium (headless) through Playwright; encoding: FFmpeg (libx264, AAC).
