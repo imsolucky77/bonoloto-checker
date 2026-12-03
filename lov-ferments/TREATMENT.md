@@ -1,4 +1,4 @@
-# LÖV Ferments: « La vida dentro de la lata »
+# LŌV Ferments: « La vida dentro de la lata »
 
 Annonce verticale 1080×1920, 24 i/s, 25 s, style **Risograph Print**. Pas de voix, pas de texte à l'écran, musique originale.
 

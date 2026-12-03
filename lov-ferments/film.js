@@ -1,4 +1,4 @@
-// LÖV Ferments: "La vida dentro de la lata". 1080×1920, 25 s, 120 BPM (1 beat = 0.5 s, 1 bar = 2 s).
+// LŌV Ferments: "La vida dentro de la lata". 1080×1920, 25 s, 120 BPM (1 beat = 0.5 s, 1 bar = 2 s).
 // Plates (channels of the plate canvas): R = Teal, G = Fluorescent Pink, B = Yellow. A colour is [teal, pink, yellow] densities 0..1.
 import { g, W, H, clear, rect, rrect, line, circle, ellipse, poly, over, layer, blob, ring, ik, curve } from './draw.js';
 import { clamp, lerp, seg, ss, eio, eo, ei, back, hash, spring } from '/core/lib.js';
