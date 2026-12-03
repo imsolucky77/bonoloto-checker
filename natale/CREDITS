@@ -1,0 +1,26 @@
+La Pasticceria di Gràcia: "Natale in Gràcia" (Christmas promo, 1080×1920, 30 fps)
+pasticceria_natale_30s.mp4 (Reels / TikTok, 30 s) and pasticceria_natale_15s_story.mp4 (Story, 15 s), from the same painting (?edit=reel / ?edit=story).
+
+Picture
+- Everything is painted in code with watercolour brush strokes (Canvas 2D): panettoni, wallpaper, façade, garland, end panel.
+  No photos and no generated (AI) images in the picture.
+- The client's product photos and shop photos (pasticceria/assets) served only as references for shape and colour.
+  The façade photo with the @infoviajera watermark was not used.
+- The logo is the client's SVG (assets/logo-white.svg), placed unchanged (uniform scale only), on the end panel and on the painted tile.
+- engine/engine.js and tools/paper.py are adapted from the Watercolor Brush demo of Lemo-Opuscar, https://github.com/lemomo-ai/lemo-opuscar, MIT.
+  tools/video_png.mjs is adapted from the same library (MIT).
+- Style followed: "Watercolor Brush" STYLE.md from Lemo-Opuscar (CC BY-NC 4.0, used under the library's permission
+  to make your own films, client films included).
+
+Sound
+- Original score composed for this film (music/score.py): a Christmas tarantella in 6/8 with a rising tempo. Mandolin,
+  upright-bass pizzicato and music box synthesised with core/audio/pluck.py (physical modelling, Lemo-Opuscar, MIT);
+  accordion, tambourine and sleigh bells synthesised with numpy. No samples, no voice-over.
+- Foley and ambience synthesised procedurally (mix.py, helpers from core/audio/sfx.py, Lemo-Opuscar, MIT).
+
+Fonts
+- Cormorant, Christian Thalmann, SIL Open Font License 1.1 (fonts/OFL-Cormorant.txt).
+- Caveat, Impallari Type, SIL Open Font License 1.1 (fonts/OFL-Caveat.txt).
+
+Tools
+- Rendering: Chromium (headless) through Playwright; encoding: FFmpeg (libx264, AAC).

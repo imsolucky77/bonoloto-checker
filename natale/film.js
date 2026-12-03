@@ -9,14 +9,14 @@ const REEL = EDIT !== 'story';
 const TL = REEL ? {
   dur: 30, hook: [0, 3.2], cut: [3.2, 7.0],
   flav: [['pista', 7.0], ['choc', 10.0], ['avel', 13.0]], fd: 3.0, price: true,
-  fac: [16.0, 22.0], end: [22.0, 30.0], natale: [23.2, 25.3], addr: 25.3,
+  fac: [16.0, 22.0], end: [22.0, 30.0], natale: [22.85, 25.3], addr: 25.3,
 } : {
   dur: 15, hook: [0, 3.0], cut: null,
   flav: [['classico', 3.0], ['pista', 5.0], ['choc', 7.0], ['avel', 9.0]], fd: 2.0, price: false,
-  fac: null, end: [11.0, 15.0], natale: [11.6, 15.0], addr: null,
+  fac: null, end: [11.0, 15.0], natale: [11.45, 15.0], addr: null,
 };
 const DUR = TL.dur;
-const WIPE = .4;   // brush-edge wipe length
+const WIPE = REEL ? .4 : .3;   // brush-edge wipe length
 
 let PAPER_IMG, WALL, LOGO, PAN = {}, SECT, TINT = {}, FAC = {}, STEAM = [], DROPS, NAVY, SPARK;
 
@@ -112,7 +112,7 @@ function sceneFlav(c, t, i) {
   const p = seg(u, .05, TL.price ? .9 : .7), fall = seg(u, TL.price ? .7 : .5, TL.price ? 1.6 : 1.2);
   drawPan(c, P, PX, PY - 60, { p, topFall: fall, puff: 1 + .015 * Math.sin(u * 2.4) });
   const t1 = t0 + TL.fd - .02;
-  write(c, 'n' + kind, F.name, PX, 470, '600 136px Cormorant', C.rey, t0 + .1, t, { dur: .25, t1: 1e9 });
+  write(c, 'n' + kind, F.name, PX, 470, '600 136px Cormorant', C.rey, t0 + (REEL ? .1 : 0), t, { dur: REEL ? .25 : .15, t1: 1e9 });
   if (TL.price) {   // a hand note with a pen leader line to the cake
     const q = seg(u, .45, .75);
     if (q > 0) { c.save(); drawS(c, DROPS.leader, q); c.restore(); }
@@ -152,14 +152,14 @@ function sceneEnd(c, t) {
   bgSheet(c, null, .14);
   const nv = seg(u, .1, .9);
   if (nv > 0) { if (nv >= 1) drawSpr(c, NAVY.spr, 0, 0); else { c.save(); c.beginPath(); c.rect(0, 0, W, 430 + 980 * ss(nv * 1.3)); c.clip(); washPoly(c, NAVY.P, C.noche, .95, 3, 8, 8); c.restore(); drawList(c, NAVY.S, nv); } }
-  const la = ss(seg(u, .7, 1.3));
+  const la = ss(seg(u, .45, 1.0));
   if (la > 0) { const lw = 400, lh = lw * LOGO.height / LOGO.width; c.globalAlpha = la; c.drawImage(LOGO, 540 - lw / 2, 470, lw, lh); c.globalAlpha = 1; }
   sparkles(c, t, 30, [150, 440, 930, 1380], C.oroC, 21);
-  write(c, 'natale', 'Buon Natale', PX, 1210, 'italic 600 112px Cormorant', C.oroC, TL.natale[0], t, { dur: .4, t1: TL.addr ? TL.natale[1] : 1e9 });
+  write(c, 'natale', 'Buon Natale', PX, 1210, 'italic 600 112px Cormorant', C.oroC, TL.natale[0], t, { dur: .3, t1: TL.addr ? TL.natale[1] : 1e9 });
   if (TL.addr) {
     write(c, 'addr', 'Carrer de Verdi · Gràcia', PX, 1180, '600 66px Cormorant', C.oroC, TL.addr + .1, t, { dur: .4 });
     write(c, 'ig', '@lapasticceriadigracia', PX, 1290, '600 70px Caveat', '#f1e9da', TL.addr + .3, t, { dur: .4 });
-  } else write(c, 'ig', '@lapasticceriadigracia', PX, 1320, '600 70px Caveat', '#f1e9da', TL.natale[0] + .4, t, { dur: .4 });
+  } else write(c, 'ig', '@lapasticceriadigracia', PX, 1320, '600 70px Caveat', '#f1e9da', TL.natale[0] + .2, t, { dur: .3 });
 }
 
 // ---------- the edit: which scene is on screen, and the transitions between them ----------
