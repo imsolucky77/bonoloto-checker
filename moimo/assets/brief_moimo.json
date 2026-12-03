@@ -1,0 +1,58 @@
+{
+  "herramienta": "lemo-opuscar (Claude Code, /effort high)",
+  "peticion": "Haz un film publicitario vertical para la marca Moimo siguiendo este brief. Usa los archivos de la carpeta moimo_assets. Enséñame primero el storyboard.",
+  "estilo": {
+    "principal": "Silkscreen Travel Poster",
+    "alternativas": ["Watercolor Brush", "Risograph Print"],
+    "nota": "Usar la paleta de la marca dentro del estilo elegido. El viaje Amazonía → Barcelona es el hilo visual."
+  },
+  "formato": {
+    "resolucion": "1080x1920 (9:16)",
+    "fps": 30,
+    "duracion_seg": 36,
+    "idioma": "castellano",
+    "zona_segura": "texto entre y=250 e y=1550; nada importante en los 350 px inferiores (interfaz de Reels/TikTok)",
+    "entrega": "MP4 H.264 + una imagen de portada PNG"
+  },
+  "marca": {
+    "nombre": "Moimo | Açaí & Smoothies",
+    "instagram": "@moimo_es",
+    "eslogan": "Berry Good Vibes Only",
+    "colores": {
+      "burdeos_logo": "#652234",
+      "crema": "#F0EBE8",
+      "azulejo_tienda": "#802230",
+      "acai_morado": "#461C3A",
+      "acentos": ["#DE2A3A fresa", "#FAECB6 plátano", "#F5AA3C mango", "#96C846 verde", "#EB508C rosa", "#AA6EC8 lila"]
+    },
+    "tipografia": "sans redondeada y gruesa (tipo Poppins Bold) si el estilo lo permite",
+    "logo": {
+      "archivos": ["logo_moimo_crema.png", "logo_moimo_burdeos.png"],
+      "reglas": "Usar SIEMPRE el PNG tal cual: no redibujar, no deformar, no cambiar la tipografía. Crema sobre fondo oscuro, burdeos sobre fondo claro.",
+      "presencia": "Visible en los vasos y el bowl (escenas 4, 5 y 6) y muy grande en el cierre (escena 8). Pequeña marca de agua opcional arriba a la izquierda desde la escena 1."
+    },
+    "motivo_visual": "Azulejos cuadrados rojo-burdeos con junta crema, como la barra de la tienda"
+  },
+  "historia": "La baya de açaí nace en la palma murrapo de la Amazonía, viaja hasta Barcelona y en Moimo se convierte en bowls y smoothies bien fríos que acaban en la mano de una chica moderna paseando por la ciudad.",
+  "escenas": [
+    {"n": 1, "seg": "0-4", "visual": "Amanecer en la selva amazónica: río, niebla, una palma murrapo alta con racimos de bayas moradas.", "texto": "Todo empieza en la Amazonía."},
+    {"n": 2, "seg": "4-8", "visual": "Primer plano del racimo; las bayas brillan y caen una a una (transición: una baya se convierte en un círculo que llena la pantalla).", "texto": "El açaí, la baya de la palma murrapo."},
+    {"n": 3, "seg": "8-13", "visual": "Mapa estilo póster de viaje: una línea punteada cruza el Atlántico desde la Amazonía hasta Barcelona (siluetas de la Sagrada Família y el mar). Una baya recorre la línea.", "texto": "De la selva… a Barcelona."},
+    {"n": 4, "seg": "13-18", "visual": "Interior de Moimo con los azulejos burdeos: las bayas caen en una batidora, remolino morado y aparece un vaso con el logo Moimo bien visible.", "texto": "Bien frío, en bowl o en smoothie.", "assets": ["vaso_acai_fresas.jpg", "pared_tienda_made_in_barcelona.jpg"]},
+    {"n": 5, "seg": "18-23", "visual": "Bowl Moimo burdeos con el logo: caen toppings (granola crujiente, fresa, plátano, arándanos, crema de frutos secos).", "texto": "8 bowls, 3 smoothies… o móntate el tuyo.", "assets": ["bowl_moimo.jpg", "barra_toppings.jpg"]},
+    {"n": 6, "seg": "23-29", "visual": "Calle de Barcelona con balcones del Eixample y luz de tarde. Una chica joven y moderna (gafas de sol, chaqueta oversize, auriculares) camina y levanta su smoothie Moimo hacia la cámara; el logo del vaso se ve claramente.", "texto": "Un verano eterno, en tu mano.", "assets": ["vaso_en_mano_calle.jpg", "smoothie_morado.jpg"]},
+    {"n": 7, "seg": "29-32", "visual": "Etiquetas que aparecen con rebote sobre fondo crema con los colores de los smoothies.", "texto": "Vegano · Sin gluten · Sin azúcar añadido", "assets": ["smoothie_naranja.jpg", "smoothie_rosa.jpg", "smoothie_verde.jpg"]},
+    {"n": 8, "seg": "32-36", "visual": "Fondo burdeos, logo Moimo crema grande con pequeño rebote, bayas flotando.", "texto": "Berry Good Vibes Only · @moimo_es"}
+  ],
+  "narracion": {
+    "usar": "opcional",
+    "voz": "femenina, cálida, castellano de España",
+    "guion": "Todo empieza en la Amazonía, en la palma murrapo. Su baya, el açaí, cruza el océano hasta Barcelona. En Moimo la servimos bien fría, en bowl o en smoothie, con granola crujiente y fruta fresca. Ocho bowls, tres smoothies… o el tuyo, a tu manera. Moimo. Berry good vibes only."
+  },
+  "musica": "Orgánica y tropical, 100-120 BPM, que crezca de la selva (percusión suave, sonidos de naturaleza) a un ritmo urbano en Barcelona. Libre de derechos. Cortes de escena en el ritmo.",
+  "reglas_de_texto": {
+    "no_usar": ["antioxidantes", "probióticos", "cualquier promesa de salud o adelgazamiento"],
+    "confirmar_con_moimo": ["Sin azúcar añadido", "número exacto de bowls (8) y smoothies (3)"]
+  },
+  "assets_excluidos": "No usar fotos de otras marcas (Oakberry, Jungle Berry, Açaí&Me) ni fotos de origen dudoso."
+}
