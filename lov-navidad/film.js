@@ -14,14 +14,14 @@ const shotAt = t => { for (let i = SHOTS.length - 1; i >= 0; i--) if (t >= SHOTS
 export const TXT = [
   { id: 'hook', t0: .1, t1: 3.5, lines: ['¿Batería baja', 'este invierno?'], y: 380, size: 96 },
   { id: 'rec', t0: 4.55, t1: 7.45, lines: ['Recárgate', 'de LŌV.'], y: 360, size: 118 },
-  { id: 'cafe', t0: 7.6, t1: 10.15, lines: ['En tu café', 'favorito'], y: 360, size: 104 },
+  { id: 'cafe', t0: 7.5, t1: 10.15, lines: ['En tu café', 'favorito'], y: 360, size: 104 },
   { id: 'healthy', t0: 10.2, t1: 12.75, lines: ['En tu', 'healthy spot'], y: 360, size: 104 },
   { id: 'shop', t0: 12.8, t1: 15.35, lines: ['En tu', 'tienda bio'], y: 360, size: 104 },
-  { id: 'bar', t0: 15.4, t1: 17.95, lines: ['Y de grifo,', 'en tu bar'], y: 360, size: 104 },
+  { id: 'bar', t0: 15.3, t1: 17.95, lines: ['Y de grifo,', 'en tu bar'], y: 360, size: 104 },
   { id: 'xmas', t0: 18.0, t1: 21.45, lines: ['Esta Navidad,', 'cuídate.'], y: 360, size: 100 },
   { id: 'bike', t0: 21.5, t1: 24.85, lines: ['Y si no sales,', 'te la llevamos.'], y: 360, size: 92 },
-  { id: 'cta', t0: 25.7, t1: 30.1, lines: ['Recárgate en'], y: 1330, size: 80 },
-  { id: 'web', t0: 25.85, t1: 30.1, lines: ['lovferments.com'], y: 1460, size: 92 },
+  { id: 'cta', t0: 25.7, t1: 29.9, lines: ['Recárgate en'], y: 1330, size: 80 },
+  { id: 'web', t0: 25.85, t1: 29.9, lines: ['lovferments.com'], y: 1460, size: 92 },
 ];
 export let BOXES = [];
 

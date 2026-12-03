@@ -4,6 +4,7 @@ set -e
 HERE=$(cd "$(dirname "$0")" && pwd)
 LIB=${LIB:-$HOME/lemo-opuscar}
 export LIB
+export LEMO_ANGLE=${LEMO_ANGLE:-swiftshader}   # cloud VMs drop GPU WebGL contexts
 [ -f "$LIB/core/render/video.mjs" ] || { echo "set LIB to the Lemo-Opuscar library folder"; exit 1; }
 PY="$LIB/.venv/bin/python"; NAME=lov_recargate_30s
 cd "$LIB"
