@@ -1,0 +1,74 @@
+{
+  "herramienta": "lemo-opuscar (Claude Code, /effort high)",
+  "peticion": "Haz un film publicitario vertical de Navidad para La Pasticceria di Gràcia siguiendo este brief. Usa los archivos de la carpeta pasticceria_assets. referencia_v2.mp4 es solo una referencia de ritmo y estructura: no la copies, hazla en el estilo elegido. Enséñame primero el storyboard.",
+  "estilo": {
+    "principal": "Paper Pop-up Book",
+    "alternativas": ["Art Deco", "Watercolor Brush"],
+    "nota": "Navidad a la italiana en el barrio de Gràcia: cálido, elegante, goloso. Cada escena es una página que se abre (la fachada de la calle Verdi, los panettoni, la mesa). Paleta de la marca dentro del estilo."
+  },
+  "formato": {
+    "resolucion": "1080x1920 (9:16)",
+    "fps": 30,
+    "duracion_seg": 25,
+    "idioma": "castellano (con toques en italiano: Natale, Buon Natale)",
+    "zona_segura": "texto entre y=250 e y=1550; nada importante en los 350 px inferiores (interfaz de Reels/TikTok)",
+    "entrega": "MP4 H.264 + una imagen de portada PNG"
+  },
+  "objetivo": "Vender el panettone artesanal como el mejor regalo para una Navidad auténtica y golosa, enseñar los sabores y llevar a la gente a la tienda.",
+  "retencion": {
+    "gancho": "Los primeros 1,5 s deciden todo: pregunta provocadora + golpe visual y sonoro a 1,0 s. Nada de logo ni presentación al principio.",
+    "bucle_abierto": "Anunciar '4 sabores · ¿cuál eliges?' con un contador visible 1/4 → 4/4 para que la gente se quede a ver todos.",
+    "ritmo": "Cambio de plano cada 2-2,5 s como máximo, cortes en el ritmo de la música.",
+    "recompensa_final": "La entrada de la tienda como revelación final (dónde comprarlo) y una llamada a la acción clara."
+  },
+  "marca": {
+    "nombre": "La Pasticceria di Gràcia",
+    "direccion": "Carrer de Verdi, 58 · Gràcia · Barcelona",
+    "colores": {
+      "azul_noche": "#1E2A47",
+      "oro": "#B8955A",
+      "oro_claro": "#E2C280",
+      "rosa_crema": "#F4EBE6",
+      "lavanda_web": "#E9EEF8",
+      "fondo_panettone": "#E8E1DC",
+      "azulejo_azul": "#4183B8",
+      "pared_terracota": "#AE4535",
+      "tricolor_italiano": ["#008C45", "#FAF8F2", "#CD212A"]
+    },
+    "tipografia": "serif elegante (tipo Cormorant / Cardo) para titulares; sans gruesa (tipo Poppins Bold) solo para el gancho y el contador",
+    "logo": {
+      "archivo": "azulejo_logo.jpg",
+      "reglas": "El logo es el azulejo azul con 'La Pasticceria di Gràcia' en blanco. Mostrar la foto tal cual, sin redibujar ni cambiar las letras.",
+      "presencia": "En la escena de la tienda y grande en el cierre."
+    },
+    "motivo_visual": "Rosetón dorado de 8 pétalos repetido como papel pintado (como en su web y su packaging), luces cálidas de guirnalda como en las calles de Gràcia en Navidad. Sin nieve (estamos en Barcelona)."
+  },
+  "sabores": [
+    {"n": 1, "nombre": "Clásico", "frase": "el de toda la vida", "fondo": "#F7EFE0", "glaseado": "#F5EAD2", "topping": "almendras", "fuente": "menú de la tienda"},
+    {"n": 2, "nombre": "Pistacho", "frase": "crema y granillo de pistacho", "fondo": "#DCEAC6", "glaseado": "#B0C870", "topping": "granillo de pistacho", "fuente": "menú de la tienda"},
+    {"n": 3, "nombre": "Chocolate", "frase": "para los más golosos", "fondo": "#3A241C", "glaseado": "#4E2C1C", "topping": "virutas de chocolate", "fuente": "opiniones de clientes — CONFIRMAR"},
+    {"n": 4, "nombre": "Avellana", "frase": "tostada y crujiente", "fondo": "#EED8BA", "glaseado": "#BA804E", "topping": "avellanas", "fuente": "opiniones de clientes — CONFIRMAR"}
+  ],
+  "escenas": [
+    {"n": 1, "seg": "0-1.5", "visual": "Fondo azul noche. Una caja gris y triste de 'panettone industrial' (sin marca real) cae en el centro. A 1,0 s un sello rojo 'NO' la golpea con temblor de pantalla.", "texto": "¿Otra vez panettone del súper?"},
+    {"n": 2, "seg": "1.5-4", "visual": "Destello blanco y aparece el panettone de la tienda con chispas doradas, sobre el papel pintado de rosetones.", "texto": "Este año, regala uno de verdad.", "etiqueta": "Panettone artesanal · Hecho en Gràcia", "assets": ["panettone.jpg"]},
+    {"n": 3, "seg": "4-6.5", "visual": "Página pop-up: se despliega un panettone Clásico con su cápsula de papel marrón con flores doradas; el glaseado cae y luego las almendras. Contador 1/4.", "texto": "4 sabores · ¿cuál eliges?  →  Clásico"},
+    {"n": 4, "seg": "6.5-9", "visual": "Misma mecánica, fondo verde pistacho, glaseado verde y granillo. Contador 2/4.", "texto": "Pistacho"},
+    {"n": 5, "seg": "9-11.5", "visual": "Fondo chocolate oscuro, glaseado de chocolate y virutas. Contador 3/4.", "texto": "Chocolate"},
+    {"n": 6, "seg": "11.5-14", "visual": "Fondo avellana, glaseado caramelo y avellanas enteras. Contador 4/4.", "texto": "Avellana"},
+    {"n": 7, "seg": "14-16.5", "visual": "Retrato de Luca (blanco y negro) en una página que se abre, pequeña cinta tricolor.", "texto": "Luca Illiano, maestro pastelero", "assets": ["luca_illiano.jpg"]},
+    {"n": 8, "seg": "16.5-21", "visual": "Se despliega la calle Verdi en pop-up: pared terracota, toldo de rayas, azulejo azul, guirnalda de luces. Cae un pin de mapa. Usar la foto de la entrada como referencia y mostrarla también en un marco.", "texto": "Carrer de Verdi, 58 · Gràcia — Te esperamos aquí.", "assets": ["entrada_tienda.jpg", "fachada_azulejo.jpg"]},
+    {"n": 9, "seg": "21-25", "visual": "Fondo azul noche con rosetones, chispas doradas cayendo, el azulejo-logo, cinta tricolor y botón dorado que late.", "texto": "Buon Natale · La Pasticceria di Gràcia · Carrer de Verdi, 58 · Encarga el tuyo", "assets": ["azulejo_logo.jpg"]}
+  ],
+  "musica": "Tarantela navideña original o libre de derechos, 6/8 rápido (negra con puntillo ≈ 120): mandolina, acordeón, pandereta y cascabeles. Golpe sordo + platillo a 1,0 s (sello) y a 1,5 s (revelación). Acorde final en el cierre.",
+  "narracion": {
+    "usar": "opcional",
+    "voz": "masculina o femenina, cálida, castellano con un ligero acento italiano",
+    "guion": "¿Otra vez panettone del súper? Este año, regala uno de verdad. Cuatro sabores: clásico, pistacho, chocolate y avellana. Hechos en Gràcia, en la calle Verdi. Buon Natale. Encarga el tuyo."
+  },
+  "reglas_de_texto": {
+    "no_usar": ["premios, rankings o 'el mejor de Barcelona'", "reseñas o testimonios inventados", "precios", "promesas de salud", "marcas reales de supermercado"],
+    "confirmar_con_la_tienda": ["sabores 3 y 4 (Chocolate, Avellana)", "que Luca esté de acuerdo en salir en el vídeo", "si aceptan encargos ('Encarga el tuyo')"]
+  },
+  "assets_excluidos": "No usar la foto de la fachada con la marca de agua @infoviajera (es de otra persona). La foto entrada_tienda.jpg es pequeña: si la tienda tiene una foto mejor de la entrada con decoración navideña, usarla."
+}
