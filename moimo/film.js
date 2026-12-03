@@ -21,8 +21,8 @@ const shotAt = t => { for (let i = SHOTS.length - 1; i >= 0; i--) if (t >= SHOTS
 
 // ───────── texts (all inside the safe zone y 250–1550) ─────────
 export const TXT = [
-  { id: 't1', t: 0.9, shot: 'selva', lines: ['Todo empieza', 'en la Amazonía.'], y: 330, size: 76 },
-  { id: 't2', t: 4.3, shot: 'racimo', lines: ['El açaí, la baya de', 'la palma murrapo.'], y: 330, size: 70 },
+  { id: 't1', t: 0.5, shot: 'selva', lines: ['Todo empieza', 'en la Amazonía.'], y: 330, size: 76 },
+  { id: 't2', t: 4.15, shot: 'racimo', lines: ['El açaí, la baya de', 'la palma murrapo.'], y: 330, size: 70 },
   { id: 't3', t: 9.0, shot: 'mapa', lines: ['De la selva…', 'a Barcelona.'], y: 330, size: 80 },
   { id: 't4', t: 13.6, shot: 'tienda', lines: ['Bien frío, en bowl', 'o en smoothie.'], y: 320, size: 72 },
   { id: 't5', t: 18.6, shot: 'bowl', lines: ['Bowls, smoothies…', 'o móntate el tuyo.'], y: 320, size: 72 },
@@ -37,7 +37,7 @@ ev(3.85, 'frond'); [5, 5.5, 6].forEach((t, i) => ev(t, 'drop', { i })); ev(7.4, 
 for (let k = 0; k < 12; k++) ev(8.5 + k * .25, 'stamp', { k });
 ev(12, 'pin'); ev(13, 'sweep'); [13.5, 13.75, 14].forEach((t, i) => ev(t, 'plop', { i })); ev(14.5, 'blender', { t1: 16 }); ev(16, 'cup');
 ev(18, 'sweep'); [19, 19.5, 20, 20.5, 21].forEach((t, i) => ev(t, 'topping', { i })); ev(22.85, 'door');
-ev(25.5, 'ice'); ev(28.5, 'whoosh'); [29, 29.5].forEach((t, i) => ev(t, 'pop', { i })); ev(32, 'sweep'); ev(32.4, 'snap');
+ev(25.5, 'ice'); ev(28.5, 'whoosh'); [29, 29.25].forEach((t, i) => ev(t, 'pop', { i })); ev(32, 'sweep'); ev(32.4, 'snap');
 ev(0, 'amb', { kind: 'jungle', t1: 8.3 }); ev(8, 'amb', { kind: 'paper', t1: 13 }); ev(13, 'amb', { kind: 'shop', t1: 23 }); ev(22.7, 'amb', { kind: 'street', t1: 29.2 });
 
 // ───────── print helpers ─────────
@@ -104,7 +104,7 @@ export function TEXTS(t) {
     if (sh[0] !== tx.shot || t < tx.t + .3) continue;
     const lh = tx.size * 1.18; out.push({ id: tx.id, text: tx.lines.join(' '), x0: 80, y0: tx.y - tx.size, x1: W - 80, y1: tx.y + (tx.lines.length - 1) * lh + 20 });
   }
-  if (t >= 29.6 && t < 32) out.push({ id: 'tags', text: 'Vegano · Sin gluten', x0: 140, y0: 560, x1: 940, y1: 1000 });
+  if (t >= 29.4 && t < 32) out.push({ id: 'tags', text: 'Vegano · Sin gluten', x0: 140, y0: 560, x1: 940, y1: 1000 });
   if (t >= 32.8) out.push({ id: 'slogan', text: 'Berry Good Vibes Only', x0: 90, y0: 1030, x1: 990, y1: 1110 });
   if (t >= 33.1) out.push({ id: 'ig', text: '@moimo_es', x0: 300, y0: 1170, x1: 780, y1: 1230 });
   return out;
@@ -280,8 +280,7 @@ function sMapa(t) {
   const ctx = G;
   const bc = proj(...BCN);
   const zk = eio(seg(t, 11.6, 13.0)), z = lerp(1, 2.4, zk);
-  ctx.setTransform(z, 0, 0, z, bc[0] * (1 - z) * zk + 0, (bc[1]) * (1 - z) * zk + lerp(0, 960 - bc[1], zk) * z * 0);
-  const cx = lerp(0, 540 - bc[0] * z, zk), cy = lerp(0, 1000 - bc[1] * z, zk);
+  const sx = lerp(bc[0], 540, zk), sy = lerp(bc[1], 980, zk), cx = sx - bc[0] * z, cy = sy - bc[1] * z;
   ctx.setTransform(z, 0, 0, z, cx, cy);
   ink(ctx, { path: rectPath(-200, -200, W + 400, H + 400) }, { color: C.acai, sheen: 0 });
   pull(ctx, t, { path: landPath() }, C.crema, 8.0, .45, { k: 11, dir: 'right' });
@@ -307,7 +306,8 @@ function sMapa(t) {
   if (t > 12.0) {
     const k = back(seg(t, 12.0, 12.25), 2);
     ctx.save(); ctx.translate(bc[0] + 40, bc[1] - 60); ctx.scale(k * .3, k * .3);
-    ink(ctx, { path: circlePath(0, -60, 150) }, { color: C.crema, reg: [1, 1] });
+    ink(ctx, { path: circlePath(0, -60, 168) }, { color: C.burdeos, reg: [1, 1] });
+    ink(ctx, { path: circlePath(0, -60, 150) }, { color: C.platano, reg: [-1, 1] });
     ink(ctx, { path: sagrada(0, 40, .11) }, { color: C.burdeos, reg: [-1, 1] });
     ink(ctx, { path: (() => { const p = new Path2D(); p.rect(-150, 40, 300, 40); return p; })() }, { color: C.lila, reg: [1, 0], clip: circlePath(0, -60, 150) });
     ctx.restore();
@@ -492,7 +492,7 @@ function girl(t) {
   const s = lerp(.75, 1.15, raise) * lerp(1, 9, push);
   const cxp = lerp(hand[0], 540, push), cyp = hand[1] + 120 * s;
   cup(ctx, t, cxp, cyp, s, [[C.acai, 0, .5, 1], [C.lila, .5, .62, 2], [C.acai, .62, .8, 3], [C.mango, .8, .88, 1], [C.acai, .88, 1.05, 0]], 210 * s, 0, { lid: true, straw: C.fresa });
-  ink(ctx, { path: (() => { const p = new Path2D(); p.ellipse(hand[0] + (cxp - hand[0]), cyp - 120 * s, 70 * s, 54 * s, 0, 0, 7); return p; })() }, { color: C.platano, reg: regOf(85), alpha: 1 - push });
+  ink(ctx, { path: (() => { const p = new Path2D(); p.ellipse(hand[0] + (cxp - hand[0]), cyp - 120 * s, 70 * s, 54 * s, 0, 0, 7); return p; })() }, { color: C.platano, reg: regOf(85), alpha: push > 0 ? 0 : 1 });
 }
 function sCalle(t) {
   const ctx = G;
@@ -517,7 +517,7 @@ function sEtiquetas(t) {
   });
   // tags with a bounce, on the beats
   const tag = (t0, label, col, y) => {
-    const k = back(seg(t, t0, t0 + .3), 2.4); if (k <= 0) return;
+    const k = back(seg(t, t0, t0 + .15), 2.4); if (k <= 0) return;
     ctx.save(); ctx.translate(540, y); ctx.scale(k, k);
     ctx.font = '700 84px Poppins'; const w = ctx.measureText(label).width + 120;
     const p = new Path2D(); p.roundRect(-w / 2, -70, w, 140, 70);
@@ -526,7 +526,7 @@ function sEtiquetas(t) {
     ctx.restore();
   };
   tag(29.0, 'Vegano', C.verde, 660);
-  tag(29.5, 'Sin gluten', C.rosa, 890);
+  tag(29.25, 'Sin gluten', C.rosa, 890);
 }
 function sCierre(t) {
   const ctx = G;

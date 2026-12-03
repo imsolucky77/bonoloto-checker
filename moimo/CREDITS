@@ -1,0 +1,22 @@
+Moimo: "Del Amazonas a tu mano" (ad, 36 s, 1080×1920, 30 fps)
+
+Picture
+- Everything is drawn in code (Canvas 2D) as flat silkscreen inks. No photos, footage or generated images.
+- The Moimo logo is the client's PNG (assets/logo_moimo_crema.png, assets/logo_moimo_burdeos.png), placed unchanged,
+  uniform scale only. The client's photos (assets/*.jpg) were used only as drawing reference for the products.
+- engine/silk.js is adapted from the Silkscreen Travel Poster demo of Lemo-Opuscar, https://github.com/lemomo-ai/lemo-opuscar, MIT.
+  tools/video_png.mjs is adapted from the same library (MIT).
+- Style followed: "Silkscreen Travel Poster" STYLE.md from Lemo-Opuscar (CC BY-NC 4.0, used under the library's permission
+  to make your own films, client films included).
+- Coastlines: Natural Earth 1:50m land (public domain), data/land_atlantic.json.
+
+Sound
+- Original score composed for this film (music/score.py): nylon guitar, upright-bass pizzicato and kalimba synthesised with
+  core/audio/pluck.py (physical modelling, Lemo-Opuscar, MIT); cajón, shaker and drum kit synthesised with numpy. No samples.
+- Foley and ambience synthesised procedurally (mix.py, helpers from core/audio/sfx.py, Lemo-Opuscar, MIT).
+
+Fonts
+- Poppins Bold / SemiBold, Indian Type Foundry, SIL Open Font License 1.1 (fonts/OFL.txt).
+
+Tools
+- Rendering: Chromium (headless) through Playwright; encoding: FFmpeg (libx264, AAC).
