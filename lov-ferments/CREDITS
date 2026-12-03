@@ -1,0 +1,22 @@
+LÖV Ferments: "La vida dentro de la lata" (spec ad, 25 s, 1080×1920)
+
+Picture
+- Everything is drawn in code (Canvas 2D) and printed by a WebGL risograph shader. No photos, footage or generated images.
+- riso.js (print shader) and draw.js (plate drawing helpers) are adapted from the Risograph Print demo of
+  Lemo-Opuscar, https://github.com/lemomo-ai/lemo-opuscar, MIT licence. tools/video_png.mjs is adapted from the same demo (MIT).
+- Style followed: "Risograph Print" STYLE.md from Lemo-Opuscar (CC BY-NC 4.0, used under the library's permission
+  to make your own films, commercial and client films included).
+- The cans use the colours of the LÖV Ferments range (Tropical, Sunny, Baya, Clara) as plain colour bands, with no name,
+  logo or label text. LÖV Ferments is a trademark of its owner; this film is not made by or for it unless the brand says so.
+
+Sound
+- Original score composed for this film (music/score.py). Kalimba, nylon guitar and upright-bass pizzicato are synthesised
+  with core/audio/pluck.py (physical modelling, Lemo-Opuscar, MIT); whistle and drum machine synthesised with numpy.
+  No samples.
+- Foley and ambience synthesised procedurally (mix.py, with helpers from core/audio/sfx.py, Lemo-Opuscar, MIT).
+
+Fonts
+- None (no text on screen).
+
+Tools
+- Rendering: Chromium (headless) through Playwright; encoding: FFmpeg (libx264, AAC).
