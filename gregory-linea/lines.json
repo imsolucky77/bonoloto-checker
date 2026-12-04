@@ -1,0 +1,44 @@
+[
+ {
+  "id": "L1",
+  "text": "Soy Gregory. Trabajo en Gràcia.",
+  "voice": "em_alex",
+  "speed": 1.0,
+  "lang": "es"
+ },
+ {
+  "id": "L2",
+  "text": "Cada comercio del barrio tiene una historia.",
+  "voice": "em_alex",
+  "speed": 1.0,
+  "lang": "es"
+ },
+ {
+  "id": "L3",
+  "text": "Yo la cuento en movimiento.",
+  "voice": "em_alex",
+  "speed": 1.0,
+  "lang": "es"
+ },
+ {
+  "id": "L4",
+  "text": "Rils animados, a medida, para tu negocio.",
+  "voice": "em_alex",
+  "speed": 1.0,
+  "lang": "es"
+ },
+ {
+  "id": "L5",
+  "text": "¿El próximo es el tuyo?",
+  "voice": "em_alex",
+  "speed": 1.0,
+  "lang": "es"
+ },
+ {
+  "id": "L6",
+  "text": "Hablemos. Escríbeme en Instagram.",
+  "voice": "em_alex",
+  "speed": 1.0,
+  "lang": "es"
+ }
+]

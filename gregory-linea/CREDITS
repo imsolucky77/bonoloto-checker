@@ -1,0 +1,12 @@
+Una línea por Gràcia — Gregory Lopez (@greglopez.studio). 22 s, 1080x1920, 24 fps, Spanish.
+
+Picture
+- Style: One-line Drawing from the Lemo-Opuscar library (MIT). Engine files geom.js, ink.js, paper.js, cam.js, hands.js adapted from its demo.
+- The drawing (drawing.js) is original: a stylised portrait of Gregory made from his reference photo, a Gràcia street with three shops and his studio.
+  No image or video generator, no stock, the photo itself is not shown.
+- Fonts: Caveat and Sacramento (SIL Open Font License 1.1, fonts/OFL-*.txt).
+
+Sound
+- Voice: Kokoro (Apache 2.0, offline), em_alex, Spanish.
+- Music: original solo guitar line (music/score.py): guitar_nylon (FreePats, CC0 1.0), hand_chimes (VCSL, CC0 1.0).
+- Pen-on-paper foley synthesised from the pen speed (mix.py).
