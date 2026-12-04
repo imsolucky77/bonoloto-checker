@@ -1,0 +1,14 @@
+Gràcia, a todo color — Gregory Lopez (@greglopez.studio). 25 s, 1080x1920, 24 fps, Spanish.
+
+Picture
+- Style: Urban Sketch · Pen & Wash from the Lemo-Opuscar library (MIT). engine.js and poses.js come from its demo, unchanged.
+- The page (world.js) and the film (main.js) are original: two Gràcia streets, four shops, and Gregory drawn from his
+  reference photo (tousled dark hair, full beard greying at the chin, oversized cream sweater). The face stays blank.
+  No image or video generator, no stock, and the photo itself is not shown.
+- Fonts: Caveat and Reenie Beanie (SIL Open Font License 1.1), fetched by tools/fonts.sh.
+
+Sound
+- Voice: Kokoro (Apache 2.0, offline), em_alex, Spanish.
+- Music: original fingerpicked guitar (music/score.py) on CC0 samples: guitar_nylon and electric_bass (FreePats), and
+  marimba, glockenspiel and hand_chimes (VCSL).
+- Foley synthesised in mix.py: pen on paper, footsteps, washes, reel pops.
