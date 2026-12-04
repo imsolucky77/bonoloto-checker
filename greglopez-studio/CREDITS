@@ -1,0 +1,13 @@
+Tu marca, en movimiento — Gregory Lopez (@greglopez.studio), Gràcia, Barcelona. Reel 20 s, 1080x1920, 24 fps, Spanish.
+
+Picture
+- Style: Swiss Motion Graphics from the Lemo-Opuscar library (MIT); all graphics drawn in code on a 2D canvas. No image or video generators, no stock.
+- Typeface: Instrument Sans (SIL Open Font License 1.1, fonts/OFL-InstrumentSans.txt).
+- The "GL" monogram is a placeholder showing the logo service, not a brand mark.
+
+Sound
+- Voice: Kokoro (Apache 2.0, offline), voice em_alex, Spanish.
+- Music: original score (music/score.py).
+  Drums: MuldjordKit by Lars Muldjord, FreePats version, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+  Electric bass: FreePats (CC0 1.0). Marimba, glockenspiel, vibraphone: VCSL (CC0 1.0).
+- Foley: synthesised with numpy (mix.py).

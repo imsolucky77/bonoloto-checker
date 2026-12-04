@@ -1,0 +1,46 @@
+[
+ {
+  "id": "l1",
+  "text": "Tu marca, en movimiento.",
+  "voice": "em_alex",
+  "speed": 1.0,
+  "lang": "es"
+ },
+ {
+  "id": "l2",
+  "text": "Rils animados a medida para comercios de Barcelona.",
+  "voice": "em_alex",
+  "speed": 1.05,
+  "lang": "es",
+  "screen": "Reels animados a medida para comercios de Barcelona."
+ },
+ {
+  "id": "l3",
+  "text": "Campañas de temporada: Navidad, rebajas, San Valentín, Sant Yordi.",
+  "voice": "em_alex",
+  "speed": 1.05,
+  "lang": "es",
+  "screen": "Campañas de temporada: Navidad, rebajas, San Valentín, Sant Jordi."
+ },
+ {
+  "id": "l4",
+  "text": "Lanzamientos y logos animados.",
+  "voice": "em_alex",
+  "speed": 1.05,
+  "lang": "es"
+ },
+ {
+  "id": "l5",
+  "text": "En cuatro idiomas. Cien por cien original.",
+  "voice": "em_alex",
+  "speed": 1.05,
+  "lang": "es"
+ },
+ {
+  "id": "l6",
+  "text": "Hablemos. Escríbeme en Instagram.",
+  "voice": "em_alex",
+  "speed": 1.0,
+  "lang": "es"
+ }
+]
