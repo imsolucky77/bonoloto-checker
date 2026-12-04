@@ -1,0 +1,11 @@
+Te lo explico con dibujitos — Respuesta a Alberto (versión picante). 95 s, 1080x1920, 30 fps, Spanish.
+
+Picture
+- Whiteboard engine (draw.js), cast (chars.js) and the eight scenes (main.js) are original code; rendered with the
+  Lemo-Opuscar library tools (MIT). No image or video generator, no stock. No official club crest.
+- Fonts: Patrick Hand (SIL Open Font License 1.1, fetched by tools/fonts.sh); emoji: Noto Color Emoji (SIL OFL 1.1).
+
+Sound
+- Voice: Kokoro (Apache 2.0, offline), ef_dora, Spanish, speed 1.22.
+- Music: original piano (music/score.py) on the Salamander Grand Piano samples (CC BY 3.0, Alexander Holm).
+- Sfx: synthesised in mix.py, plus glockenspiel / hand_chimes / triangle (VCSL, CC0) and trumpet (VSCO 2 CE, CC0).
