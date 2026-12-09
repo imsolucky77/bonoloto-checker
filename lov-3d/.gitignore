@@ -1,2 +1,3 @@
 tex/
 out/*.blend
+three/node_modules/
