@@ -1,0 +1,72 @@
+[
+ {
+  "id": "H1",
+  "text": "¿Qué tiene una kombucha Lov que no tenga un refresco?",
+  "voice": "ef_dora",
+  "speed": 1.08,
+  "lang": "es"
+ },
+ {
+  "id": "H2",
+  "text": "Te lo enseño por dentro.",
+  "voice": "ef_dora",
+  "speed": 1.08,
+  "lang": "es"
+ },
+ {
+  "id": "T1",
+  "text": "Todo empieza con té de verdad, y un poco de azúcar.",
+  "voice": "ef_dora",
+  "speed": 1.08,
+  "lang": "es"
+ },
+ {
+  "id": "S1",
+  "text": "Luego entra el scoby: una colonia viva de levaduras y bacterias.",
+  "voice": "ef_dora",
+  "speed": 1.08,
+  "lang": "es"
+ },
+ {
+  "id": "F1",
+  "text": "Las levaduras se comen el azúcar, y lo convierten en burbujas.",
+  "voice": "ef_dora",
+  "speed": 1.08,
+  "lang": "es"
+ },
+ {
+  "id": "F2",
+  "text": "Las bacterias lo transforman en ácidos orgánicos. De ahí ese toque ácido.",
+  "voice": "ef_dora",
+  "speed": 1.08,
+  "lang": "es"
+ },
+ {
+  "id": "F3",
+  "text": "Resultado: buena parte del azúcar se queda por el camino.",
+  "voice": "ef_dora",
+  "speed": 1.08,
+  "lang": "es"
+ },
+ {
+  "id": "B1",
+  "text": "Después, plantas y frutas: jengibre, hibisco, lúpulo, flor de azahar.",
+  "voice": "ef_dora",
+  "speed": 1.08,
+  "lang": "es"
+ },
+ {
+  "id": "E1",
+  "text": "Burbujas de la fermentación, sabor de las plantas.",
+  "voice": "ef_dora",
+  "speed": 1.08,
+  "lang": "es"
+ },
+ {
+  "id": "E2",
+  "text": "Lov Ferments.",
+  "voice": "ef_dora",
+  "speed": 1.08,
+  "lang": "es"
+ }
+]

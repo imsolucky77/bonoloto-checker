@@ -3,3 +3,5 @@ out/*.blend
 three/node_modules/
 rapier/node_modules/
 rapier/dist/
+explicador/node_modules
+explicador/dist/
