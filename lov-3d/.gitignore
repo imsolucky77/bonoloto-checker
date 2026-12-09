@@ -1,3 +1,5 @@
 tex/
 out/*.blend
 three/node_modules/
+rapier/node_modules/
+rapier/dist/
