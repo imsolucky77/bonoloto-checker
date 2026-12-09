@@ -124,9 +124,9 @@ function Microbes() {
 const CAN = [[0, 0], [.026, 0], [.031, .003], [.0332, .011], [.0332, .111], [.0295, .1185], [.0276, .1215], [.0281, .1228], [.027, .1232], [.0262, .1195], [0, .1195]];
 export const DROPS = [
   { k: 'baya',     t: T.B1 + 1.2, p: [-.105, .55, -.03], r: [.03, PI + .5, -.02], w: [0, -1.2, 0] },
-  { k: 'tropical', t: T.B1 + 1.8, p: [-.005, .54, .035], r: [.02, PI + .7, .015], w: [0, -1.5, 0] },
+  { k: 'tropical', t: T.B1 + 1.8, p: [-.005, .54, .035], r: [.06, PI + .7, .04], w: [0, -1.8, 0] },
   { k: 'clara',    t: T.B1 + 2.4, p: [.105, .58, -.05],  r: [-.02, PI - .55, .03], w: [0, 1.3, 0] },
-  { k: 'sunny',    t: T.B1 + 3.0, p: [.075, .5, .1],     r: [.03, PI - .45, -.02], w: [0, 1.0, 0] },
+  { k: 'sunny',    t: T.B1 + 3.0, p: [.085, .5, .115],     r: [.03, PI - .45, -.02], w: [0, 1.0, 0] },
 ];
 function CanMesh({ k }) {
   const map = useTexture(`../tex/can_${k}.png`); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8;
@@ -155,7 +155,7 @@ const CAMK = [
   [T.F3 + 1,   [0, .13, .14],   [0, .1, -.15]],
   [T.B1 + .2,  [0, .13, .14],   [0, .1, -.15]],
   [T.B1 + 1.3, [-.1, .28, .76], [0, .1, -.06]],
-  [T.END,      [.05, .2, .6],  [0, .08, -.04]],
+  [T.END,      [.03, .215, .68],  [0, .078, -.03]],
 ];
 function camAt(t) {
   let i = 0; while (i < CAMK.length - 2 && t > CAMK[i + 1][0]) i++;
@@ -166,7 +166,7 @@ function camAt(t) {
 // ---------- the frame driver ----------
 function Driver() {
   const { step } = useRapier(); const { gl, scene, camera } = useThree();
-  const released = useRef({}), lastV = useRef({}), inWater = useRef({});
+  const settled = useRef({}), released = useRef({}), lastV = useRef({}), inWater = useRef({});
   useEffect(() => {
     scene.environment = new THREE.PMREMGenerator(gl).fromScene(new RoomEnvironment(), .02).texture; scene.environmentIntensity = .55;
     const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), V = new THREE.Vector3(), S = new THREE.Vector3(), E = new THREE.Euler();
@@ -186,6 +186,13 @@ function Driver() {
               const v = b.linvel(); window.EVENTS.push({ t: +ts.toFixed(4), kind: 'splash', obj: d.kind, v: +Math.abs(v.y).toFixed(3) }); }
             if (d.kind === 'leaf' && wet) b.resetForces(false), b.addForce({ x: Math.sin(ts * 3 + d.p[0] * 90) * .000004, y: 0, z: Math.cos(ts * 2.6 + d.p[2] * 90) * .000004 }, true);
           }
+        }
+        for (const d of DROPS) if (released.current[d.k] && ts > d.t + .75 && !settled.current[d.k]) {   // settle assist: ease each landed can back upright
+          const b = bodies[d.k], r = b.rotation(), q = new THREE.Quaternion(r.x, r.y, r.z, r.w), up = new THREE.Vector3(0, 1, 0).applyQuaternion(q);
+          const yaw = new THREE.Euler().setFromQuaternion(q, 'YXZ').y, qt = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, yaw, 0, 'YXZ'));
+          q.slerp(qt, .06); b.setRotation(q, true); const w = b.angvel(); b.setAngvel({ x: w.x * .85, y: w.y * .97, z: w.z * .85 }, true);
+          const lv = b.linvel(); b.setLinvel({ x: lv.x * .97, y: lv.y, z: lv.z * .97 }, true);
+          if (up.y > .9998 && Math.hypot(lv.x, lv.z) < .01) { b.lockRotations(true, true); settled.current[d.k] = true; }
         }
         step(DT);
         for (const d of DROPS) { const b = bodies[d.k], v = b.linvel(), o = lastV.current[d.k];

@@ -85,7 +85,7 @@ def overlay(i):
     ta = sm(T['E1'] + .2, T['E1'] + 1, t)
     if ta > 0:
         A8 = int(255 * ta)
-        for txt, f, y in (('LŌV FERMENTS', font(96, 650), 330), ('Transformative nature', font(46, 430), 450)):
+        for txt, f, y in (('LŌV FERMENTS', font(96, 650), 400), ('Transformative nature', font(46, 430), 520)):
             w = d.textlength(txt, font=f); d.text(((W - w) / 2, y + 20 * (1 - ta)), txt, font=f, fill=(*INK, A8))
     # subtitles (bottom, above the 350 px Instagram bottom band)
     for a, b, rows in SUBS:
@@ -159,7 +159,7 @@ wav = os.path.join(FR, 'mix.wav')
 with wave.open(wav, 'wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype('<i2').tobytes())
 
 # ---------- composite + encode ----------
-GAIN = os.environ.get('GAIN', '8')
+GAIN = os.environ.get('GAIN', '15')
 p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', wav,
   '-af', f'acompressor=threshold=-22dB:ratio=3:attack=5:release=200,volume={GAIN}dB,alimiter=limit=0.84:level=false',
   '-c:v', 'libx264', '-crf', '18', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', '-movflags', '+faststart', OUT], stdin=subprocess.PIPE)
