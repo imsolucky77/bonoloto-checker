@@ -1,0 +1,11 @@
+Te lo explico en un minuto — la kombucha LŌV, en papel recortado. 54 s, 1080x1920, 30 fps, español.
+
+Imagen
+- Motor de papel recortado (paper.js), utilería y personajes originales (props.js: Leva la levadura, Bacti la bacteria,
+  el scoby «la madre») y las nueve escenas (main.js): código original. Sin generador de imágenes ni stock.
+- Latas redibujadas a partir de las etiquetas LŌV Ferments del cliente.
+- Tipografía: Instrument Sans (SIL Open Font License 1.1, fonts/).
+Sonido
+- Voz: Kokoro (Apache 2.0, offline), ef_dora, español, velocidad 1.1.
+- Música original (music/score.py): ukelele, pizzicato, marimba, shaker, glockenspiel (muestras CC0 / CC BY vía el sampler Lemo-Opuscar).
+- Efectos sintetizados en mix.py.

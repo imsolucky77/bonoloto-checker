@@ -1,0 +1,93 @@
+[
+ {
+  "id": "L1",
+  "text": "Te lo explico en un minuto: ¿qué hay dentro de una kombucha Lov?",
+  "voice": "ef_dora",
+  "speed": 1.1,
+  "lang": "es"
+ },
+ {
+  "id": "L2",
+  "text": "Primero, té de verdad. Se prepara una infusión, y se le añade un poco de azúcar.",
+  "voice": "ef_dora",
+  "speed": 1.1,
+  "lang": "es"
+ },
+ {
+  "id": "L3",
+  "text": "Luego entra el scoby: un disco vivo, lleno de levaduras y bacterias.",
+  "voice": "ef_dora",
+  "speed": 1.1,
+  "lang": "es"
+ },
+ {
+  "id": "L4",
+  "text": "Le llaman la madre, porque de ella nace cada nueva kombucha.",
+  "voice": "ef_dora",
+  "speed": 1.1,
+  "lang": "es"
+ },
+ {
+  "id": "L5",
+  "text": "Las levaduras se comen el azúcar y sueltan gas. De ahí salen las burbujas.",
+  "voice": "ef_dora",
+  "speed": 1.1,
+  "lang": "es"
+ },
+ {
+  "id": "L6",
+  "text": "Las bacterias transforman el resto en ácidos orgánicos. Por eso tiene ese toque ácido.",
+  "voice": "ef_dora",
+  "speed": 1.1,
+  "lang": "es"
+ },
+ {
+  "id": "L7",
+  "text": "Todo esto pasa despacio. Durante días, sin prisa.",
+  "voice": "ef_dora",
+  "speed": 1.1,
+  "lang": "es"
+ },
+ {
+  "id": "L8",
+  "text": "Al final, buena parte del azúcar se ha quedado por el camino.",
+  "voice": "ef_dora",
+  "speed": 1.1,
+  "lang": "es"
+ },
+ {
+  "id": "L9",
+  "text": "Después llegan las plantas y las frutas.",
+  "voice": "ef_dora",
+  "speed": 1.1,
+  "lang": "es"
+ },
+ {
+  "id": "L10",
+  "text": "Asaí y jengibre en Baya. Lúpulo y limón en Clara.",
+  "voice": "ef_dora",
+  "speed": 1.1,
+  "lang": "es"
+ },
+ {
+  "id": "L11",
+  "text": "Pera y azahar en Sanny. Roibos y mango en Tropical.",
+  "voice": "ef_dora",
+  "speed": 1.1,
+  "lang": "es"
+ },
+ {
+  "id": "L12",
+  "text": "Burbujas de la fermentación, sabor de las plantas.",
+  "voice": "ef_dora",
+  "speed": 1.1,
+  "lang": "es"
+ },
+ {
+  "id": "L13",
+  "text": "Eso es una kombucha Lov. Lov Ferments.",
+  "voice": "ef_dora",
+  "speed": 1.1,
+  "lang": "es"
+ }
+]
