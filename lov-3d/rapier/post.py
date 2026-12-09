@@ -52,7 +52,7 @@ wav = os.path.join(FR, 'mix.wav')
 with wave.open(wav, 'wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype('<i2').tobytes())
 
 # ---------- encode: frames + title fade-in at 6.2 s + loudness -14 LUFS ----------
-subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(FPS), '-i', os.path.join(FR, 'f%04d.png'), '-loop', '1', '-i', os.path.join(FR, 'title.png'), '-i', wav,
-  '-filter_complex', "[1:v]format=rgba,fade=in:st=6.2:d=.8:alpha=1[t];[0:v][t]overlay=0:0:shortest=1,format=yuv420p[v];[2:a]loudnorm=I=-14:TP=-1.5:LRA=11[a]",
+subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(FPS), '-i', os.path.join(FR, 'f%04d.png'), '-loop', '1', '-framerate', str(FPS), '-i', os.path.join(FR, 'title.png'), '-i', wav,
+  '-filter_complex', "[1:v]format=rgba,fade=in:st=6.2:d=0.8:alpha=1[t];[0:v][t]overlay=0:0:shortest=1,format=yuv420p[v];[2:a]volume=4dB,alimiter=limit=0.84:level=false[a]",
   '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-crf', '18', '-preset', 'slow', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-t', str(DUR), '-movflags', '+faststart', OUT], check=True)
 print('ok', OUT)
